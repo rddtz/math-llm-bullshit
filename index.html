@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -160,64 +160,64 @@ section.tab > h2:first-child { margin-top: 32px; }
 <h1>math-llm-bullshit</h1>
 <p class="dim" style="margin:0 0 6px">Another LLM Conjecture Solver Repo</p>
 <nav class="tabs" id="tabs">
-<a href="#overview">laboratório</a>
-<a href="#erdos">erdős 458<span class="st dim">pausado</span></a>
-<a href="#inertia">inércia n- = 4<span class="st ok">RESOLVIDO</span></a>
-<a href="#cazenave">cazenave c2<span class="st ok">REFUTADA</span></a>
-<a href="#laplacian">razão laplaciana<span class="st dim">já resolvido</span></a>
+<a href="#overview">lab</a>
+<a href="#erdos">erdős 458<span class="st dim">paused</span></a>
+<a href="#inertia">inertia n- = 4<span class="st ok">SOLVED</span></a>
+<a href="#cazenave">cazenave c2<span class="st ok">REFUTED</span></a>
+<a href="#laplacian">laplacian ratio<span class="st dim">already solved</span></a>
 <a href="#papers">papers<span class="st ok">1</span></a>
 <a href="#log">log</a>
 </nav>
-<p class="dim">Caderno de pesquisa, atualizado pelo Claude (coordenador) a cada resultado. Cada problema tem sua aba, contada em passos: o que olhar, o desenho, a conclusão.<br>última atualização: <span class="b">2026-11-27</span></p>
+<p class="dim">A research notebook, updated by Claude (the coordinator) after every result. Each problem has its own tab, told in steps: what to look at, the picture, the conclusion.<br>last update: <span class="b">2026-11-27</span></p>
 
 <section class="tab" id="overview">
-<h2>O laboratório</h2>
-<p class="sub">objetivo: provar por completo pelo menos uma conjectura em aberto</p>
-<div class="tldr"><p><b>Como funciona:</b> o coordenador procura problemas e distribui; cada frente tem um líder que ataca, calcula e verifica, e pode chamar ajudantes. Nada é dado como provado sem prova escrita, checagem independente e computação concordando.</p></div>
+<h2>The lab</h2>
+<p class="sub">goal: completely settle at least one open conjecture</p>
+<div class="tldr"><p><b>How it works:</b> the coordinator finds problems and hands them out; each front has a lead who attacks, computes and verifies, and can call helpers. Nothing counts as proved without a written proof, an independent check and agreeing computation.</p></div>
 <div class="step">
 <div>
-<p class="step__n">organização</p>
-<h3>Quem faz o quê</h3>
-<p class="lead">Uma árvore de agentes: coordenador no topo, líderes de frente no meio, ajudantes embaixo (literatura, código, verificação, Lean).</p>
+<p class="step__n">organization</p>
+<h3>Who does what</h3>
+<p class="lead">A tree of agents: the coordinator on top, front leads in the middle, helpers below (literature, code, verification, Lean).</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">equipe agora</span></div><div class="box__body"><div class="viz" id="org-viz"></div></div><div class="box__bot"></div></div></div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">team right now</span></div><div class="box__body"><div class="viz" id="org-viz"></div></div><div class="box__bot"></div></div></div>
 </div>
 <div class="step">
 <div>
-<p class="step__n">frentes</p>
-<h3>Quadro de status</h3>
-<p class="lead">Cada cartão é uma frente. Clique no nome para abrir a aba do problema.</p>
-<p class="dim">critério de "provado": prova completa por escrito + verificador independente que só vê o enunciado e a prova + computação concordando (+ Lean quando der).</p>
+<p class="step__n">fronts</p>
+<h3>Status board</h3>
+<p class="lead">Each card is a front. Click the name to open the problem's tab.</p>
+<p class="dim">what "proved" means here: a complete written proof + an independent verifier who only sees the statement and the proof + agreeing computation (+ Lean when feasible).</p>
 </div>
 <div class="board">
-<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#cazenave">cazenave c2</a></span> <span class="tag ok">RESOLVIDA: falsa</span></div><div class="box__body"><p>lambda_2(A) &lt;= mu_1(L) - 2 em todo grafo conexo? <b class="ok">Não.</b> Contraexemplo com 11 vértices (dois diamantes ligados por um caminho), certificado em aritmética exata e conferido de forma independente. 11 é o menor tamanho possível.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inércia n- = 4</a></span> <span class="tag ok">RESOLVIDO: 11</span></div><div class="box__body"><p>O maior n+ de um grafo reduzido com 4 autovalores negativos é <b class="ok">11</b>, por busca exaustiva completa (174 milhões de grafos). Só dois grafos atingem, e um deles é novo. <span class="wip">Reexecução independente rodando.</span></p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#laplacian">razão laplaciana</a></span> <span class="tag dim">fechado: já resolvido</span></div><div class="box__body"><p>Murphy (out/2026) já publicou uma solução completa, com Lean, ainda sem revisão. Nossa busca exaustiva até n = 26 confirma a tabela dele. Frente encerrada.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t">paridade de Pandey</span> <span class="tag dim">fechado: já refutada</span></div><div class="box__body"><p>Falsa nos dois sentidos (GP(3,1) e GP(9,2) são os menores contraexemplos), mas outros grupos já tinham refutado em jun e set/2026. Nossa tabela até n = 40 mostra que só 13 pares têm raízes todas reais.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t">grafos threshold</span> <span class="tag wip">rodando</span></div><div class="box__body"><p>Um grafo threshold é identificado pelo espectro da sua matriz de excentricidade? Problema aberto 15.7 de um survey de out/2026. Provavelmente sim; a frente busca a prova.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t">torneios link-irregulares</span> <span class="tag dim">fechado: já resolvido</span></div><div class="box__body"><p>Já provado em Lean pelo grupo Omega em set/2026. Frente parada no passo 0.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t">batedor</span> <span class="tag ok">concluído</span></div><div class="box__body"><p>Entregou 6 alvos ordenados por chance de solução. Os 2 primeiros viraram frentes; os outros ficam na fila.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#erdos">erdős 458</a></span> <span class="tag dim">pausado</span></div><div class="box__body"><p>Resultados parciais fortes; travado numa forma fraca de Brocard. Só volta com ideia nova.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#cazenave">cazenave c2</a></span> <span class="tag ok">SOLVED: false</span></div><div class="box__body"><p>Is lambda_2(A) &lt;= mu_1(L) - 2 for every connected graph? <b class="ok">No.</b> An 11-vertex counterexample (two diamonds joined by a path), certified in exact arithmetic and checked independently. 11 is the smallest possible order.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inertia n- = 4</a></span> <span class="tag ok">SOLVED: 11</span></div><div class="box__body"><p>The largest n+ of a reduced graph with 4 negative eigenvalues is <b class="ok">11</b>, by a complete exhaustive search (174 million graphs). Only two graphs attain it, and one of them is new. <span class="wip">Independent re-run in progress.</span></p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#laplacian">laplacian ratio</a></span> <span class="tag dim">closed: already solved</span></div><div class="box__body"><p>Murphy (Oct 2026) already published a complete solution, with Lean, not yet refereed. Our exhaustive search up to n = 26 confirms his table. Front closed.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">pandey parity</span> <span class="tag dim">closed: already refuted</span></div><div class="box__body"><p>False in both directions (GP(3,1) and GP(9,2) are the smallest counterexamples), but other groups had already refuted it in Jun and Sep 2026. Our table up to n = 40 shows only 13 pairs are real-rooted.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">threshold graphs</span> <span class="tag wip">running</span></div><div class="box__body"><p>Is a threshold graph determined by the spectrum of its eccentricity matrix? Open Problem 15.7 of an Oct 2026 survey. Probably yes; the front is looking for a proof.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">link-irregular tournaments</span> <span class="tag dim">closed: already solved</span></div><div class="box__body"><p>Already proved in Lean by the Omega group in Sep 2026. Front stopped at step 0.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">scout</span> <span class="tag ok">done</span></div><div class="box__body"><p>Delivered 6 targets ranked by chance of a full solution. The top ones became fronts; the rest are queued.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#erdos">erdős 458</a></span> <span class="tag dim">paused</span></div><div class="box__body"><p>Strong partial results; stuck on a weak form of Brocard's conjecture. Resumes only with a new idea.</p></div><div class="box__bot"></div></div>
 </div>
 </div>
 </section>
 
 <section class="tab" id="erdos">
-<h2>Erdős #458: o mmc cresce devagar entre primos?</h2>
-<p class="sub"><span class="tag dim">pausado</span> resultados parciais fortes; a prova completa esbarra num problema clássico aberto</p>
+<h2>Erdős #458: does the lcm grow slowly between primes?</h2>
+<p class="sub"><span class="tag dim">paused</span> strong partial results; a full proof runs into a classical open problem</p>
 
-<div class="tldr"><p><b>Em uma frase:</b> ao andar de um primo até o seguinte, o mmc de 1, 2, ..., n é multiplicado por algumas bases de potências de primos. Erdős perguntou se esse fator total fica sempre <b>menor que o primo de onde saímos</b>.</p></div>
+<div class="tldr"><p><b>In one sentence:</b> going from one prime to the next, the lcm of 1, 2, ..., n gets multiplied by the bases of some prime powers. Erdős asked whether this total factor always stays <b>smaller than the prime we started from</b>.</p></div>
 
 <div class="step">
 <div>
-<p class="step__n">passo 1</p>
-<h3>O mmc só cresce em casas especiais</h3>
-<p class="lead">O mmc de 1 até n (chamado L(n)) fica igual na maioria dos n. Ele só é multiplicado quando n é um primo ou uma potência de primo.</p>
-<p>Num primo q ele ganha um fator q. Numa potência como 8 = 2^3 ou 9 = 3^2 ele ganha só a base: x2 ou x3.</p>
+<p class="step__n">step 1</p>
+<h3>The lcm only grows at special numbers</h3>
+<p class="lead">The lcm of 1 up to n (call it L(n)) stays the same for most n. It is multiplied only when n is a prime or a prime power.</p>
+<p>At a prime q it gains a factor q. At a power such as 8 = 2^3 or 9 = 3^2 it gains just the base: x2 or x3.</p>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">L(n) ao andar de 1 até 32</span></div><div class="box__body">
-<div class="legend"><span><i class="sw prime"></i>primo: L ganha xq</span><span><i class="sw pow"></i>potência q^a (a&gt;=2): L ganha xq</span><span><i class="sw none"></i>L não muda</span></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">L(n) walking from 1 to 32</span></div><div class="box__body">
+<div class="legend"><span><i class="sw prime"></i>prime: L gains xq</span><span><i class="sw pow"></i>power q^a (a&gt;=2): L gains xq</span><span><i class="sw none"></i>L unchanged</span></div>
 <div class="viz" id="mmc-viz"></div>
 </div><div class="box__bot"></div></div>
 </div>
@@ -225,24 +225,24 @@ section.tab > h2:first-child { margin-top: 32px; }
 
 <div class="step">
 <div>
-<p class="step__n">passo 2</p>
-<h3>A pergunta, olhando uma lacuna</h3>
-<p class="lead">Entre dois primos seguidos p e p' não há primos. Então ali o mmc só cresce nas potências (azul). Chame de <b>R</b> o produto das bases dessas potências.</p>
-<p>Erdős pergunta se sempre vale <b>R &lt; p</b>. As duas barras comparam R com p: se a azul passar da branca, a desigualdade falha.</p>
-<details><summary>versão formal</summary>
-<pre>L(n) = mmc(1..n),  p_k = k-ésimo primo
-pergunta:  L(p_{k+1} - 1) &lt; p_k * L(p_k) ?
-equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
+<p class="step__n">step 2</p>
+<h3>The question, looking at one gap</h3>
+<p class="lead">Between consecutive primes p and p' there are no primes, so there the lcm only grows at prime powers (blue). Call <b>R</b> the product of the bases of those powers.</p>
+<p>Erdős asks whether <b>R &lt; p</b> always. The two bars compare R with p: if the blue one passes the white one, the inequality fails.</p>
+<details><summary>formal version</summary>
+<pre>L(n) = lcm(1..n),  p_k = k-th prime
+question:  L(p_{k+1} - 1) &lt; p_k * L(p_k) ?
+equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">uma lacuna entre primos</span></div><div class="box__body">
+<div class="box"><div class="box__top">+-- <span class="box__t">one gap between primes</span></div><div class="box__body">
 <div class="ctl">
-<button id="gap-prev" type="button">anterior</button>
-<button id="gap-next" type="button">próxima</button>
-<button id="gap-rand" type="button">sortear</button>
-<button id="gap-worst" type="button">a que chega mais perto de falhar</button>
+<button id="gap-prev" type="button">previous</button>
+<button id="gap-next" type="button">next</button>
+<button id="gap-rand" type="button">random</button>
+<button id="gap-worst" type="button">closest to failing</button>
 </div>
-<div class="legend"><span><i class="sw prime"></i>primo</span><span><i class="sw pow"></i>potência de primo</span><span><i class="sw none"></i>outro número</span></div>
+<div class="legend"><span><i class="sw prime"></i>prime</span><span><i class="sw pow"></i>prime power</span><span><i class="sw none"></i>other number</span></div>
 <div class="viz" id="gap-viz"></div>
 <p class="verdict" id="gap-verdict"></p>
 <p class="note" id="gap-note"></p>
@@ -252,13 +252,13 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <div class="step">
 <div>
-<p class="step__n">passo 3</p>
-<h3>Todas as lacunas de uma vez</h3>
-<p class="lead">Cada ponto é uma lacuna que tem potências. A altura diz quanto do limite p ela usou (R como % de p).</p>
-<p>Acima da linha de 100% a desigualdade falharia. Clique num ponto para ver aquela lacuna no passo 2.</p>
+<p class="step__n">step 3</p>
+<h3>All gaps at once</h3>
+<p class="lead">Each dot is a gap that contains prime powers. Its height is how much of the limit p it uses (R as a % of p).</p>
+<p>Above the 100% line the inequality would fail. Click a dot to see that gap in step 2.</p>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">quanto do limite cada lacuna usa (p até 300000)</span></div><div class="box__body">
+<div class="box"><div class="box__top">+-- <span class="box__t">how much of the limit each gap uses (p up to 300000)</span></div><div class="box__body">
 <div class="viz" id="sc-viz"></div>
 <p class="verdict ok" id="sc-verdict"></p>
 </div><div class="box__bot"></div></div>
@@ -267,16 +267,16 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <div class="step">
 <div>
-<p class="step__n">passo 4</p>
-<h3>O que impede uma prova: a barreira</h3>
-<p class="lead">Se os quadrados de dois primos seguidos caíssem na mesma lacuna, R já seria grande demais e a desigualdade falharia.</p>
-<p>Isso só acontece se <b>não houver nenhum primo</b> entre esses dois quadrados. Ninguém sabe provar que sempre há um. É uma forma fraca da conjectura de Brocard (1904), aberta até hoje.</p>
-<p class="dim">Provamos em Lean: #458 implica primo entre p_n^2 e p_{n+1}^2 para todo n.</p>
+<p class="step__n">step 4</p>
+<h3>What blocks a proof: the barrier</h3>
+<p class="lead">If the squares of two consecutive primes fell in the same gap, R would already be too big and the inequality would fail.</p>
+<p>That happens only if there is <b>no prime at all</b> between those two squares. Nobody knows how to prove there always is one. It is a weak form of Brocard's conjecture (1904), still open.</p>
+<p class="dim">Proved in Lean: #458 implies a prime between p_n^2 and p_{n+1}^2 for every n.</p>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">entre dois quadrados de primos</span></div><div class="box__body">
-<div class="ctl"><button id="sq-prev" type="button">anterior</button><button id="sq-next" type="button">próximo</button></div>
-<div class="legend"><span><i class="sw pow"></i>quadrados p_n^2 e p_{n+1}^2</span><span><i class="sw prime"></i>primos no meio</span></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">between two prime squares</span></div><div class="box__body">
+<div class="ctl"><button id="sq-prev" type="button">previous</button><button id="sq-next" type="button">next</button></div>
+<div class="legend"><span><i class="sw pow"></i>squares p_n^2 and p_{n+1}^2</span><span><i class="sw prime"></i>primes in between</span></div>
 <div class="viz" id="sq-viz"></div>
 <p class="verdict ok" id="sq-verdict"></p>
 </div><div class="box__bot"></div></div>
@@ -285,17 +285,17 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <div class="step">
 <div>
-<p class="step__n">passo 5</p>
-<h3>Por que nem a hipótese de Riemann basta</h3>
-<p class="lead">A RH garante um primo em toda janela de um certo tamanho. Para fechar a barreira, essa janela teria que caber dentro do intervalo entre os quadrados.</p>
-<p>Quando a lacuna g é pequena, ela não cabe: a janela é maior por um fator de cerca de ln p, para todo p. Mova o controle e veja.</p>
+<p class="step__n">step 5</p>
+<h3>Why even the Riemann Hypothesis is not enough</h3>
+<p class="lead">RH guarantees a prime in every window of a certain size. To close the barrier, that window would have to fit inside the interval between the squares.</p>
+<p>When the gap g is small it does not fit: the window is larger by a factor of about ln p, for every p. Move the slider and see.</p>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">intervalo entre os quadrados vs janela da RH</span></div><div class="box__body">
+<div class="box"><div class="box__top">+-- <span class="box__t">interval between the squares vs the RH window</span></div><div class="box__body">
 <div class="ctl">
-<label for="bar-logp">primo p perto de 10^<span id="bar-logp-v" class="b">20</span></label>
+<label for="bar-logp">prime p near 10^<span id="bar-logp-v" class="b">20</span></label>
 <input id="bar-logp" type="range" min="2" max="60" step="1" value="20">
-<label for="bar-g">lacuna g até o próximo primo</label>
+<label for="bar-g">gap g to the next prime</label>
 <select id="bar-g"><option>2</option><option>6</option><option>30</option><option>100</option><option>246</option></select>
 </div>
 <div class="viz" id="bar-viz"></div>
@@ -307,55 +307,54 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <div class="step">
 <div>
-<p class="step__n">passo 6</p>
-<h3>Onde estamos</h3>
-<p class="lead">Supondo a RH, toda falha possível cai num destes ramos. Verde está resolvido; os outros só têm contagem de quantas falhas podem existir.</p>
+<p class="step__n">step 6</p>
+<h3>Where we stand</h3>
+<p class="lead">Assuming RH, every possible failure falls in one of these branches. Green is settled; the others only have a count of how many failures can exist.</p>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">os casos possíveis de falha</span></div><div class="box__body">
+<div class="box"><div class="box__top">+-- <span class="box__t">the possible failure cases</span></div><div class="box__body">
 <div class="viz" id="tree458"></div>
 </div><div class="box__bot"></div></div>
-<details><summary>todos os resultados, com status</summary>
+<details><summary>all results, with status</summary>
 <div class="rows" style="margin-top:10px">
-<span class="tag ok">lean</span><div>A barreira: #458 implica primo entre p_n^2 e p_{n+1}^2 para todo n.</div>
-<span class="tag ok">lean</span><div>Duas potências na lacuna: falha se e só se ambas são quadrados.</div>
-<span class="tag ok">lean</span><div>Com uma cota de lacunas c sqrt(p) log p, c &lt; 1: nenhuma lacuna tem duas potências l-ésimas, l &gt;= 3.</div>
-<span class="tag">papel rh</span><div>Caso S &lt; 1 (soma dos 1/a) nunca falha. Núcleo em Lean.</div>
-<span class="tag">papel rh</span><div>Falhas até X: dois quadrados &lt;&lt; (log X)^3; trio &lt;&lt; X^0.153; expoente &gt;= 11 &lt;&lt; X^0.069.</div>
-<span class="tag">comp</span><div>Sem contraexemplo até 1.84e19; nenhum trio de primos u^2, y^3, z^5 próximos até 10^60.</div>
-<span class="tag">papel</span><div>Condicional: o 4º momento de Montgomery-Soundararajan fecha a barreira para n grande.</div>
-<span class="tag wip">heur</span><div>Trio em X^0.1397 pelo método do determinante; falta um lema.</div>
+<span class="tag ok">lean</span><div>The barrier: #458 implies a prime between p_n^2 and p_{n+1}^2 for every n.</div>
+<span class="tag ok">lean</span><div>Two powers in the gap: fails if and only if both are squares.</div>
+<span class="tag ok">lean</span><div>Given a gap bound c sqrt(p) log p with c &lt; 1: no gap contains two l-th powers, l &gt;= 3.</div>
+<span class="tag">paper rh</span><div>The case S &lt; 1 (sum of 1/a) never fails. Core in Lean.</div>
+<span class="tag">paper rh</span><div>Failures up to X: two squares &lt;&lt; (log X)^3; trio &lt;&lt; X^0.153; exponent &gt;= 11 &lt;&lt; X^0.069.</div>
+<span class="tag">comp</span><div>No counterexample up to 1.84e19; no triple of primes u^2, y^3, z^5 close together up to 10^60.</div>
+<span class="tag">paper</span><div>Conditional: the 4th moment of Montgomery-Soundararajan closes the barrier for large n.</div>
+<span class="tag wip">heur</span><div>Trio at X^0.1397 by the determinant method; one lemma missing.</div>
 </div>
 </details>
 </div>
 </div>
-
 </section>
 
 <section class="tab" id="inertia">
-<h2>Inércia de grafos: até quantos autovalores positivos com 4 negativos?</h2>
-<p class="sub"><span class="tag ok">resolvido</span> resposta: 11 / reexecução independente rodando</p>
+<h2>Graph inertia: how many positive eigenvalues with 4 negative ones?</h2>
+<p class="sub"><span class="tag ok">solved</span> answer: 11 / independent re-run in progress</p>
 
-<div class="tldr"><p><b>Em uma frase:</b> todo grafo tem uma lista de autovalores, uns positivos e uns negativos. Se um grafo "sem repetições" tem exatamente 4 negativos, quantos positivos ele pode ter no máximo? <b class="ok">Resposta: 11.</b></p></div>
+<div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="ok">Answer: 11.</b></p></div>
 
 <div class="step">
 <div>
-<p class="step__n">passo 1</p>
-<h3>Autovalores de um grafo</h3>
-<p class="lead">Escreva a matriz do grafo: 1 onde há aresta, 0 onde não há. Ela tem uma lista de autovalores, uns acima de zero e uns abaixo.</p>
-<p>Só importa <b>quantos</b> são positivos (n+) e quantos negativos (n-). Monte um grafo ao lado: clique em dois vértices para ligar ou desligar a aresta.</p>
+<p class="step__n">step 1</p>
+<h3>Eigenvalues of a graph</h3>
+<p class="lead">Write the graph's matrix: 1 where there is an edge, 0 where there is not. It has a list of eigenvalues, some above zero and some below.</p>
+<p>Only <b>how many</b> are positive (n+) and negative (n-) matters. Build a graph on the right: click two vertices to add or remove the edge between them.</p>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">laboratório: monte um grafo</span></div><div class="box__body">
+<div class="box"><div class="box__top">+-- <span class="box__t">lab: build a graph</span></div><div class="box__body">
 <div class="ctl" id="g-presets"></div>
-<div class="ctl"><button id="g-add" type="button">+ vértice</button><button id="g-del" type="button">- vértice</button><button id="g-clear" type="button">apagar arestas</button></div>
+<div class="ctl"><button id="g-add" type="button">+ vertex</button><button id="g-del" type="button">- vertex</button><button id="g-clear" type="button">clear edges</button></div>
 <div class="viz glab" id="g-viz"></div>
 <div class="counters">
-<div class="counter"><b class="b" id="c-pos">0</b><span>positivos (n+)</span></div>
-<div class="counter"><b id="c-neg">0</b><span>negativos (n-)</span></div>
-<div class="counter"><b class="dim" id="c-zero">0</b><span>zeros</span></div>
+<div class="counter"><b class="b" id="c-pos">0</b><span>positive (n+)</span></div>
+<div class="counter"><b id="c-neg">0</b><span>negative (n-)</span></div>
+<div class="counter"><b class="dim" id="c-zero">0</b><span>zero</span></div>
 </div>
-<div class="legend"><span><i class="sw pos"></i>positivo</span><span><i class="sw neg"></i>negativo</span><span><i class="sw zero"></i>zero</span></div>
+<div class="legend"><span><i class="sw pos"></i>positive</span><span><i class="sw neg"></i>negative</span><span><i class="sw zero"></i>zero</span></div>
 <div class="viz" id="g-spec"></div>
 <p class="verdict" id="g-verdict"></p>
 <p class="note" id="g-note"></p>
@@ -365,42 +364,42 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <div class="step">
 <div>
-<p class="step__n">passo 2</p>
-<h3>Só vale para grafos "reduzidos"</h3>
-<p class="lead">Dois vértices são <b>gêmeos</b> se têm exatamente os mesmos vizinhos. Grafo reduzido: sem gêmeos e sem vértices soltos.</p>
-<p>Sem essa regra dava para copiar vértices à vontade e o problema não teria graça. No laboratório, gêmeos e soltos ficam <span class="bad">rosa</span>. Experimente o exemplo "P3": as duas pontas são gêmeas.</p>
-<div class="legend"><span><i class="sw twin"></i>gêmeo ou solto: não reduzido</span></div>
+<p class="step__n">step 2</p>
+<h3>Only "reduced" graphs count</h3>
+<p class="lead">Two vertices are <b>twins</b> if they have exactly the same neighbours. A reduced graph has no twins and no isolated vertices.</p>
+<p>Without this rule you could copy vertices freely and the problem would be trivial. In the lab, twins and isolated vertices turn <span class="bad">pink</span>. Try the "P3" example: its two ends are twins.</p>
+<div class="legend"><span><i class="sw twin"></i>twin or isolated: not reduced</span></div>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">a pergunta e o que se sabe</span></div><div class="box__body">
-<p>Entre os grafos reduzidos com n- negativos, qual o <b>maior n+</b> possível?</p>
+<div class="box"><div class="box__top">+-- <span class="box__t">the question and what is known</span></div><div class="box__body">
+<p>Among reduced graphs with n- negative eigenvalues, what is the <b>largest n+</b> possible?</p>
 <div class="viz" id="known-viz"></div>
-<p class="note">Torgašev provou os três primeiros casos e que, para cada n-, só há finitos grafos reduzidos. Chen-Li (2026) chamavam n- = 4 de "primeiro caso em aberto"; agora está resolvido.</p>
+<p class="note">Torgasev proved the first three cases, and that for each n- there are only finitely many reduced graphs. Chen-Li (2026) called n- = 4 "the first unsettled case"; it is now settled.</p>
 </div><div class="box__bot"></div></div>
 </div>
 </div>
 
 <div class="step">
 <div>
-<p class="step__n">passo 3</p>
-<h3>Como vamos achar a resposta</h3>
-<p class="lead">Construímos todos os grafos reduzidos com no máximo 4 negativos, acrescentando um vértice por vez.</p>
+<p class="step__n">step 3</p>
+<h3>How we find the answer</h3>
+<p class="lead">We build every reduced graph with at most 4 negative eigenvalues, adding one vertex at a time.</p>
 <ul>
-<li>Se um grafo passa de 4 negativos, ele é podado (x rosa): acrescentar vértices nunca diminui n-.</li>
-<li>Todo grafo reduzido vem de um menor também reduzido (Sumner, 1973), então nada se perde.</li>
-<li>A árvore é finita (Torgašev). Quando acabar, o maior n+ encontrado é a resposta, provada.</li>
+<li>If a graph goes above 4 negative eigenvalues it is pruned (pink x): adding vertices never lowers n-.</li>
+<li>Every reduced graph comes from a smaller one that is also reduced (Sumner, 1973), so nothing is lost.</li>
+<li>The tree is finite (Torgasev). When it ends, the largest n+ found is the answer, proved.</li>
 </ul>
 </div>
 <div>
-<div class="box"><div class="box__top">+-- <span class="box__t">a busca (esquema)</span></div><div class="box__body">
-<div class="legend"><span><i class="sw pos"></i>grafo mantido</span><span><b class="bad">x</b> podado: n- &gt; 4</span></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">the search (sketch)</span></div><div class="box__body">
+<div class="legend"><span><i class="sw pos"></i>graph kept</span><span><b class="bad">x</b> pruned: n- &gt; 4</span></div>
 <div class="viz" id="tree-viz"></div>
 <div class="rows">
-<span class="dim">literatura</span><div><span class="ok">feito</span> nenhum artigo resolvia n- = 4</div>
-<span class="dim">validação</span><div><span class="ok">feito</span> reproduz 1, 3, 6 e os 1800 grafos de Torgašev</div>
-<span class="dim">busca n- = 4</span><div><span class="ok">completa</span> 9.8e10 extensões, ~40 min em 8 núcleos</div>
-<span class="dim">resposta</span><div><span class="ok">11</span></div>
-<span class="dim">reexecução</span><div><span class="wip">rodando</span> código independente, do zero</div>
+<span class="dim">literature</span><div><span class="ok">done</span> no paper settled n- = 4</div>
+<span class="dim">validation</span><div><span class="ok">done</span> reproduces 1, 3, 6 and Torgasev's 1800 graphs</div>
+<span class="dim">search n- = 4</span><div><span class="ok">complete</span> 9.8e10 extensions, ~40 min on 8 cores</div>
+<span class="dim">answer</span><div><span class="ok">11</span></div>
+<span class="dim">re-run</span><div><span class="wip">running</span> independent code, from scratch</div>
 </div>
 </div><div class="box__bot"></div></div>
 </div>
@@ -408,33 +407,32 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <div class="step">
 <div>
-<p class="step__n">passo 4</p>
-<h3>A resposta: 11</h3>
-<p class="lead">A busca terminou: existem exatamente 174.353.773 grafos reduzidos com 4 autovalores negativos, o maior com 30 vértices. Nenhum passa de 11 positivos.</p>
-<p>Só dois grafos chegam a 11, ambos com 15 vértices. Um é o W5 de Chen-Li. O outro, <b>R</b>, não aparece em nenhuma fonte: uma grade 3 x 3 (casas ligadas na mesma linha ou coluna) mais as 6 permutações de 3 elementos, cada uma ligada às 3 casas que ela "ocupa".</p>
-<p class="dim">Bônus: o maior grafo tem 30 = 2^5 - 2 vértices, então a cota conjecturada por Mohammadian vale e é justa para n- = 4.</p>
+<p class="step__n">step 4</p>
+<h3>The answer: 11</h3>
+<p class="lead">The search finished: there are exactly 174,353,773 reduced graphs with 4 negative eigenvalues, the largest with 30 vertices. None has more than 11 positive ones.</p>
+<p>Only two graphs reach 11, both on 15 vertices. One is Chen-Li's W5. The other, <b>R</b>, appears in no source we found: a 3 x 3 grid (cells joined when in the same row or column) plus the 6 permutations of 3 elements, each joined to the 3 cells it "occupies".</p>
+<p class="dim">Bonus: the largest graph has 30 = 2^5 - 2 vertices, so Mohammadian's conjectured bound holds and is tight for n- = 4.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">quantos grafos reduzidos com n- = 4 existem, por número de vértices</span></div><div class="box__body">
+<div><div class="box"><div class="box__top">+-- <span class="box__t">how many reduced graphs with n- = 4 exist, by number of vertices</span></div><div class="box__body">
 <div class="viz" id="cnt-viz"></div>
-<p class="verdict ok">Máximo de n+ com n- = 4: 11 (atingido só em 15 vértices, por 2 grafos).</p>
-<p class="note">Certificados exatos de inércia para os dois grafos; o coordenador reconstruiu W5 e R a partir das descrições e confirmou (11, 0, 4). A completude depende do teorema de Sumner (1973) e do nauty; uma reexecução independente está rodando para fechar a verificação.</p>
+<p class="verdict ok">Maximum n+ with n- = 4: 11 (reached only on 15 vertices, by 2 graphs).</p>
+<p class="note">Exact inertia certificates for both graphs; the coordinator rebuilt W5 and R from their descriptions and confirmed (11, 0, 4). Completeness relies on Sumner's theorem (1973) and on nauty; an independent re-run is in progress to close the verification.</p>
 </div><div class="box__bot"></div></div></div>
 </div>
-
 </section>
 
 <section class="tab" id="cazenave">
-<h2>Cazenave, conjectura 2: o segundo autovalor e o laplaciano</h2>
-<p class="sub"><span class="tag ok">resolvida</span> a conjectura é falsa: contraexemplo com 11 vértices</p>
-<div class="tldr"><p><b>Em uma frase:</b> em todo grafo conexo, o segundo maior autovalor da matriz de adjacência fica pelo menos 2 abaixo do maior autovalor da matriz laplaciana. Proposta em novembro de 2026 (arXiv:2611.03879).</p></div>
+<h2>Cazenave's Conjecture 2: the second eigenvalue and the Laplacian</h2>
+<p class="sub"><span class="tag ok">solved</span> the conjecture is false: an 11-vertex counterexample</p>
+<div class="tldr"><p><b>In one sentence:</b> in every connected graph, the second largest adjacency eigenvalue would be at least 2 below the largest Laplacian eigenvalue. Proposed in November 2026 (arXiv:2611.03879).</p></div>
 <div class="step">
 <div>
-<p class="step__n">passo 1</p>
-<h3>As duas quantidades</h3>
-<p class="lead"><b>lambda_2</b>: segundo maior autovalor da matriz de adjacência A. <b>mu_1</b>: maior autovalor do laplaciano L = D - A (D = graus na diagonal).</p>
-<p>A conjectura diz lambda_2 &lt;= mu_1 - 2. No caminho com n vértices as duas curvas se aproximam: a desigualdade é justa no limite.</p>
+<p class="step__n">step 1</p>
+<h3>The two quantities</h3>
+<p class="lead"><b>lambda_2</b>: the second largest eigenvalue of the adjacency matrix A. <b>mu_1</b>: the largest eigenvalue of the Laplacian L = D - A (D = degrees on the diagonal).</p>
+<p>The conjecture says lambda_2 &lt;= mu_1 - 2. On the path with n vertices the two curves approach each other: the inequality is tight in the limit.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">no caminho P_n, as duas curvas quase se tocam</span></div><div class="box__body">
+<div><div class="box"><div class="box__top">+-- <span class="box__t">on the path P_n the two curves almost touch</span></div><div class="box__body">
 <div class="legend"><span><i class="sw pos"></i>lambda_2(A)</span><span><i class="sw neg"></i>mu_1(L) - 2</span></div>
 <div class="viz" id="cz-viz"></div>
 <p class="verdict ok" id="cz-verdict"></p>
@@ -442,111 +440,108 @@ equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 </div>
 <div class="step">
 <div>
-<p class="step__n">passo 2</p>
-<h3>Metade da prova é curta</h3>
-<p class="lead">Tire o vértice de maior grau. Os autovalores se entrelaçam, e o segundo de G fica abaixo do maior grau que sobrou.</p>
-<p>Se o maior grau for único, isso já basta. O caso difícil é quando dois vértices empatam no grau máximo.</p>
+<p class="step__n">step 2</p>
+<h3>Half of a proof is short</h3>
+<p class="lead">Remove the vertex of largest degree. The eigenvalues interlace, and the second one of G stays below the largest remaining degree.</p>
+<p>If the maximum degree is unique, that already suffices. The hard case is when two vertices tie for the maximum degree.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">o argumento</span></div><div class="box__body">
-<pre>lambda_2(G) &lt;= lambda_1(G - v)     (entrelaçamento, v = grau máximo)
-            &lt;= grau máximo de G - v
-            =  d_2                 (segundo maior grau)
+<div><div class="box"><div class="box__top">+-- <span class="box__t">the argument</span></div><div class="box__body">
+<pre>lambda_2(G) &lt;= lambda_1(G - v)     (interlacing, v = max degree)
+            &lt;= max degree of G - v
+            =  d_2                 (second largest degree)
 
-mu_1(G)     &gt;= Delta + 1           (resultado conhecido)
+mu_1(G)     &gt;= Delta + 1           (known result)
 
-se Delta &gt; d_2:   lambda_2 &lt;= d_2 &lt;= Delta - 1 &lt;= mu_1 - 2   <span class="ok">ok</span>
-se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
+if Delta &gt; d_2:   lambda_2 &lt;= d_2 &lt;= Delta - 1 &lt;= mu_1 - 2   <span class="ok">ok</span>
+if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 </div><div class="box__bot"></div></div></div>
 </div>
-</section>
-
 <div class="step">
 <div>
-<p class="step__n">passo 3</p>
-<h3>O contraexemplo</h3>
-<p class="lead">Dois "diamantes" (4 vértices com todas as arestas menos uma) ligados por um caminho de 3 vértices. São 11 vértices e 14 arestas.</p>
-<p>Os diamantes empurram lambda_2 para cima sem aumentar muito mu_1. Resultado: lambda_2 = 2.6412 passa de mu_1 - 2 = 2.6180.</p>
-<p class="dim">Valores exatos: mu_1 = (7 + sqrt 5)/2, e lambda_2 é a maior raiz de x^4 - x^3 - 5x^2 + x + 2.</p>
+<p class="step__n">step 3</p>
+<h3>The counterexample</h3>
+<p class="lead">Two "diamonds" (4 vertices with all edges but one) joined by a path with 3 internal vertices. 11 vertices and 14 edges.</p>
+<p>The diamonds push lambda_2 up without raising mu_1 much. Result: lambda_2 = 2.6412 exceeds mu_1 - 2 = 2.6180.</p>
+<p class="dim">Exact values: mu_1 = (7 + sqrt 5)/2, and lambda_2 is the largest root of x^4 - x^3 - 5x^2 + x + 2.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">o grafo que quebra a conjectura</span></div><div class="box__body">
+<div><div class="box"><div class="box__top">+-- <span class="box__t">the graph that breaks the conjecture</span></div><div class="box__body">
 <div class="viz" id="g11-viz"></div>
 <p class="verdict bad">lambda_2 = 2.6412  &gt;  2.6180 = mu_1 - 2</p>
-<p class="note">Certificado exato: A - 2.63 I tem 2 autovalores positivos (logo lambda_2 &gt; 2.63) e 4.63 I - L é positiva definida (logo mu_1 &lt; 4.63). Conferido pelo líder da frente, por um verificador que só recebeu o grafo, e pelo coordenador com código próprio.</p>
+<p class="note">Exact certificate: A - 2.63 I has 2 positive eigenvalues (so lambda_2 &gt; 2.63) and 4.63 I - L is positive definite (so mu_1 &lt; 4.63). Checked by the front lead, by a verifier who only received the graph, and by the coordinator with separate code.</p>
 </div><div class="box__bot"></div></div></div>
 </div>
 <div class="step">
 <div>
-<p class="step__n">passo 4</p>
-<h3>Por que ninguém tinha visto</h3>
-<p class="lead">O artigo testou todos os grafos conexos até 9 vértices. Nós testamos até 10 (11,7 milhões só em n = 10): a folga encolhe a cada n, mas só fica negativa em n = 11.</p>
-<p>Não é acidente: com caminhos maiores no meio, ou blocos mais densos no lugar dos diamantes, a desigualdade continua falhando (checado numericamente). Há infinitos contraexemplos.</p>
+<p class="step__n">step 4</p>
+<h3>Why nobody had seen it</h3>
+<p class="lead">The paper tested all connected graphs up to 9 vertices. We tested up to 10 (11.7 million at n = 10 alone): the slack shrinks with n but only turns negative at n = 11.</p>
+<p>Not an accident: with longer middle paths, or denser blocks instead of diamonds, the inequality keeps failing (checked numerically). There are infinitely many counterexamples.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">menor folga mu_1 - 2 - lambda_2 por número de vértices</span></div><div class="box__body">
+<div><div class="box"><div class="box__top">+-- <span class="box__t">smallest slack mu_1 - 2 - lambda_2 by number of vertices</span></div><div class="box__body">
 <div class="viz" id="slack-viz"></div>
-<p class="verdict ok">Conjectura resolvida: é falsa, e 11 vértices é o menor contraexemplo.</p>
+<p class="verdict ok">Conjecture settled: it is false, and 11 vertices is the smallest counterexample.</p>
 </div><div class="box__bot"></div></div></div>
 </div>
 </section>
 
 <section class="tab" id="laplacian">
-<h2>Razão laplaciana de árvores: qual árvore maximiza?</h2>
-<p class="sub"><span class="tag dim">encerrado</span> já resolvido por outra pessoa; conferimos até n = 26</p>
-<div class="tldr"><p><b>Em uma frase:</b> para uma árvore, divida o permanente da matriz laplaciana pelo produto dos graus. Qual árvore com n vértices deixa esse número o maior possível? Pergunta de Brualdi e Goldwasser (1984); a conjectura de resposta caiu em maio de 2026.</p></div>
+<h2>Laplacian ratio of trees: which tree maximizes it?</h2>
+<p class="sub"><span class="tag dim">closed</span> already solved by someone else; we checked up to n = 26</p>
+<div class="tldr"><p><b>In one sentence:</b> for a tree, divide the permanent of the Laplacian matrix by the product of the degrees. Which tree on n vertices makes this number largest? A question of Brualdi and Goldwasser (1984); the conjectured answer fell in May 2026.</p></div>
 <div class="step">
 <div>
-<p class="step__n">passo 1</p>
-<h3>A quantidade, contada com emparelhamentos</h3>
-<p class="lead">Para árvores, pi(T) = soma, sobre todos os emparelhamentos (conjuntos de arestas sem vértice em comum), do produto de 1/(grau u x grau v) em cada aresta.</p>
-<p>A estrela fica presa em 2. O caminho cresce exponencialmente. A pergunta é qual formato cresce mais rápido.</p>
+<p class="step__n">step 1</p>
+<h3>The quantity, counted with matchings</h3>
+<p class="lead">For trees, pi(T) = sum over all matchings (sets of edges with no shared vertex) of the product of 1/(deg u x deg v) over the edges.</p>
+<p>The star is stuck at 2. The path grows exponentially. The question is which shape grows fastest.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">pi(T) para caminho e estrela (escala log)</span></div><div class="box__body">
-<div class="legend"><span><i class="sw pos"></i>caminho P_n</span><span><i class="sw neg"></i>estrela K_{1,n-1}</span></div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">pi(T) for the path and the star (log scale)</span></div><div class="box__body">
+<div class="legend"><span><i class="sw pos"></i>path P_n</span><span><i class="sw neg"></i>star K_{1,n-1}</span></div>
 <div class="viz" id="lr-viz"></div>
-<p class="note">Pant (2026) achou árvores melhores que as conjecturadas (caminhos com P2 pendurados, n = 23, 36, 38).</p>
+<p class="note">Pant (2026) found trees beating the conjectured ones (paths with pendant P2's, n = 23, 36, 38).</p>
 </div><div class="box__bot"></div></div></div>
 </div>
 <div class="step">
 <div>
-<p class="step__n">passo 2</p>
-<h3>Já foi resolvido</h3>
-<p class="lead">P. W. Murphy (preprint de 9/out/2026, prova verificada em Lean, ainda sem revisão por pares) mostra que a árvore ótima é uma "aranha de cerejas": um centro com braços, cada braço carregando caminhos de 2 vértices pendurados.</p>
-<p>Para n grande os braços têm quase todos 5 cerejas, e pi cresce como 1.2295^n.</p>
+<p class="step__n">step 2</p>
+<h3>Already solved</h3>
+<p class="lead">P. W. Murphy (preprint of Oct 9, 2026, proof checked in Lean, not yet peer reviewed) shows the optimal tree is a "spider of cherries": a centre with arms, each arm carrying pendant 2-vertex paths.</p>
+<p>For large n almost all arms carry 5 cherries, and pi grows like 1.2295^n.</p>
 </div>
-<div><div class="box"><div class="box__top">+-- <span class="box__t">nossa conferência independente</span></div><div class="box__body">
-<p>Enumeramos <b>todas</b> as árvores até n = 26 (279.793.450 árvores só em n = 26) e calculamos pi de cada uma.</p>
-<p class="verdict ok">O máximo bate com a tabela de Murphy em todo n de 4 a 26.</p>
-<p class="note">Conferência em ponto flutuante; não auditamos o Lean dele. Frente encerrada: o objetivo é provar algo ainda aberto.</p>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">our independent check</span></div><div class="box__body">
+<p>We enumerated <b>all</b> trees up to n = 26 (279,793,450 trees at n = 26 alone) and computed pi for each.</p>
+<p class="verdict ok">The maximum matches Murphy's table for every n from 4 to 26.</p>
+<p class="note">Floating-point check; we did not audit his Lean. Front closed: the goal is to settle something still open.</p>
 </div><div class="box__bot"></div></div></div>
 </div>
 </section>
 
 <section class="tab" id="papers">
 <h2>Papers</h2>
-<p class="sub">um paper curto para cada problema resolvido, o mais simples possível</p>
+<p class="sub">one short paper per solved problem, as simple as possible</p>
 <div class="rows">
-<span class="tag ok">pdf</span><div><a href="papers/cazenave-c2.pdf">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. Contraexemplo com 11 vértices, certificado exato, mínimo provado por busca exaustiva; vale lambda_2 &lt;= mu_1 - 1.</span></div>
-<span class="tag wip">em breve</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">aguardando a reexecução independente da busca terminar.</span></div>
+<span class="tag ok">pdf</span><div><a href="papers/cazenave-c2.pdf">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search; lambda_2 &lt;= mu_1 - 1 always holds.</span></div>
+<span class="tag wip">soon</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">waiting for the independent re-run of the search to finish.</span></div>
 </div>
 </section>
 
 <section class="tab" id="log">
 <h2>log</h2>
 <div class="rows">
-<span class="dim">11-27</span><div>Paridade de Pandey: refutada, mas já havia refutações públicas (jun e set/2026). Frente fechada.</div>
-<span class="dim">11-27</span><div>Torneios link-irregulares: já resolvido (Omega, set/2026), frente fechada. Nova frente: espectro de excentricidade de grafos threshold.</div>
-<span class="dim">11-27</span><div>Novas frentes: paridade de Pandey (refutação em certificação) e torneios link-irregulares (prova).</div>
-<span class="dim">11-27</span><div><b class="ok">Inércia n- = 4 RESOLVIDO:</b> máximo n+ = 11, por busca exaustiva completa; um dos dois grafos extremais é novo. Reexecução independente rodando.</div>
-<span class="dim">11-27</span><div><b class="ok">Cazenave conjectura 2 REFUTADA:</b> contraexemplo com 11 vértices, certificado exato, 3 verificações independentes; 11 é o mínimo.</div>
-<span class="dim">11-27</span><div>Razão laplaciana: já resolvida por Murphy (out/2026); nossa busca até n = 26 confirma. Frente encerrada.</div>
-<span class="dim">11-27</span><div>Laboratório montado: abas por problema; frentes Cazenave c2 e razão laplaciana abertas; batedor procurando alvos.</div>
-<span class="dim">11-27</span><div>Site reescrito em passos: frase, desenho, conclusão.</div>
-<span class="dim">11-27</span><div>Inércia n- = 4: busca exaustiva lançada.</div>
-<span class="dim">11-27</span><div>Erdős #458: nenhuma brecha na barreira; projeto pausado.</div>
-<span class="dim">11-27</span><div>Erdős #458: caso S &lt; 1 fechado sob RH, núcleo em Lean.</div>
-<span class="dim">11-27</span><div>Erdős #458: expoente &gt;= 11 cai para X^0.069; nenhum caso até 10^30.</div>
-<span class="dim">11-27</span><div>Erdős #458: barreira, duas bases e sem duas l-ésimas em Lean.</div>
+<span class="dim">11-27</span><div>Site published on GitHub Pages and translated to English; first paper (Cazenave C2) added.</div>
+<span class="dim">11-27</span><div>Pandey parity: refuted, but public refutations already existed (Jun and Sep 2026). Front closed.</div>
+<span class="dim">11-27</span><div>Link-irregular tournaments: already solved (Omega, Sep 2026), front closed. New front: eccentricity spectrum of threshold graphs.</div>
+<span class="dim">11-27</span><div>New fronts: Pandey parity (refutation being certified) and link-irregular tournaments (proof).</div>
+<span class="dim">11-27</span><div><b class="ok">Inertia n- = 4 SOLVED:</b> max n+ = 11 by a complete exhaustive search; one of the two extremal graphs is new. Independent re-run in progress.</div>
+<span class="dim">11-27</span><div><b class="ok">Cazenave Conjecture 2 REFUTED:</b> 11-vertex counterexample, exact certificate, 3 independent checks; 11 is the minimum.</div>
+<span class="dim">11-27</span><div>Laplacian ratio: already solved by Murphy (Oct 2026); our search up to n = 26 agrees. Front closed.</div>
+<span class="dim">11-27</span><div>Lab set up: one tab per problem; Cazenave C2 and Laplacian ratio fronts opened; scout looking for targets.</div>
+<span class="dim">11-27</span><div>Inertia n- = 4: exhaustive search launched.</div>
+<span class="dim">11-27</span><div>Erdős #458: no loophole in the barrier; project paused.</div>
+<span class="dim">11-27</span><div>Erdős #458: case S &lt; 1 closed under RH, core in Lean.</div>
+<span class="dim">11-27</span><div>Erdős #458: exponent &gt;= 11 down to X^0.069; no case up to 10^30.</div>
+<span class="dim">11-27</span><div>Erdős #458: barrier, two bases and no two l-th powers in Lean.</div>
 </div>
-
 </section>
 
 <footer>Computers are useless; they only give answers.</footer>
@@ -638,15 +633,15 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     bars.appendChild(el("text", { x: 0, y: 30 }, "R = " + g.list.map(function (x) { return x[1]; }).join(" x ")));
     bars.appendChild(el("rect", { x: x0, y: 16, width: Math.max(3, g.R / mx * bw), height: 20, "class": fail ? "f-rose" : "f-blue" }));
     bars.appendChild(el("text", { x: x0 + g.R / mx * bw + 10, y: 31, "class": "t-big" }, String(g.R)));
-    bars.appendChild(el("text", { x: 0, y: 72 }, "limite p"));
+    bars.appendChild(el("text", { x: 0, y: 72 }, "limit p"));
     bars.appendChild(el("rect", { x: x0, y: 58, width: g.p / mx * bw, height: 20, "class": "f-bg", stroke: "var(--fg)", "stroke-width": 2 }));
     bars.appendChild(el("text", { x: x0 + g.p / mx * bw + 10, y: 73, "class": "t-big" }, String(g.p)));
     var wrap = document.createElement("div"); wrap.appendChild(s); wrap.appendChild(bars);
     put("gap-viz", wrap);
     txt("gap-verdict", fail
-      ? g.R + " >= " + g.p + ": a desigualdade FALHA nesta lacuna."
-      : g.R + " < " + g.p + ": a desigualdade vale nesta lacuna (usa " + Math.round(100 * g.R / g.p) + "% do limite).", "verdict " + (fail ? "bad" : "ok"));
-    txt("gap-note", "lacuna " + (gi + 1) + " de " + gaps.length + " que têm potências entre os primos até " + N + ".");
+      ? g.R + " >= " + g.p + ": the inequality FAILS in this gap."
+      : g.R + " < " + g.p + ": the inequality holds in this gap (uses " + Math.round(100 * g.R / g.p) + "% of the limit).", "verdict " + (fail ? "bad" : "ok"));
+    txt("gap-note", "gap " + (gi + 1) + " of " + gaps.length + " containing prime powers, for primes up to " + N + ".");
   }
 
   /* ---------- step 3: scatter ---------- */
@@ -657,7 +652,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     function Y(r) { return y0 - r / ymax * (y0 - y1); }
     var s = svg(W, H);
     s.appendChild(el("rect", { x: x0, y: y1, width: x1 - x0, height: Y(1) - y1, "class": "f-rose", "fill-opacity": 0.12 }));
-    s.appendChild(el("text", { x: x0 + 8, y: Y(1) - 8, "class": "t-rose" }, "zona de falha"));
+    s.appendChild(el("text", { x: x0 + 8, y: Y(1) - 8, "class": "t-rose" }, "failure zone"));
     [0, 0.25, 0.5, 0.75, 1].forEach(function (r) {
       s.appendChild(el("line", { x1: x0, y1: Y(r), x2: x1, y2: Y(r), "class": r === 1 ? "l-rose" : "l-dim", "stroke-width": r === 1 ? 1.5 : 0.5, "stroke-dasharray": r === 1 ? "none" : "2 5" }));
       s.appendChild(el("text", { x: x0 - 8, y: Y(r) + 4, "text-anchor": "end", "class": "t-dim" }, Math.round(r * 100) + "%"));
@@ -665,19 +660,19 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     [10, 100, 1000, 10000, 100000].forEach(function (p) {
       s.appendChild(el("text", { x: X(p), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, String(p)));
     });
-    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "primo p no começo da lacuna (escala log)"));
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "prime p at the start of the gap (log scale)"));
     gaps.forEach(function (g, idx) {
       var sel = idx === gi;
       var c = el("circle", { cx: X(g.p), cy: Y(g.R / g.p), r: sel ? 7 : 4, "class": sel ? "f-amber" : "f-blue", "fill-opacity": sel ? 1 : 0.75 });
       c.style.cursor = "pointer";
-      c.appendChild(el("title", {}, "lacuna (" + g.p + ", " + g.p2 + "): usa " + Math.round(100 * g.R / g.p) + "% do limite"));
+      c.appendChild(el("title", {}, "gap (" + g.p + ", " + g.p2 + "): uses " + Math.round(100 * g.R / g.p) + "% of the limit"));
       c.addEventListener("click", function () { gi = idx; drawGap(); });
       s.appendChild(c);
     });
     put("sc-viz", s);
     var w = gaps[worst], after = 0;
     gaps.forEach(function (g) { if (g.p > 1000) after = Math.max(after, g.R / g.p); });
-    txt("sc-verdict", "Nenhuma lacuna chega a 100%. A mais perto é (" + w.p + ", " + w.p2 + ") com " + Math.round(100 * w.R / w.p) + "%; depois de 1000 nenhuma passa de " + Math.round(100 * after) + "%.");
+    txt("sc-verdict", "No gap reaches 100%. The closest is (" + w.p + ", " + w.p2 + ") with " + Math.round(100 * w.R / w.p) + "%; beyond 1000 none exceeds " + Math.round(100 * after) + "%.");
   }
   function drawGap() { drawGapOnly(); drawScatter(); }
   document.getElementById("gap-prev").onclick = function () { gi = (gi - 1 + gaps.length) % gaps.length; drawGap(); };
@@ -700,7 +695,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
         return null;
       }
     }));
-    txt("sq-verdict", "Entre " + a + "^2 e " + b + "^2 há " + cnt + " primos, então os dois quadrados caem em lacunas diferentes. Tudo certo aqui.");
+    txt("sq-verdict", "Between " + a + "^2 and " + b + "^2 there are " + cnt + " primes, so the two squares fall in different gaps. All good here.");
   }
   document.getElementById("sq-prev").onclick = function () { if (si > 0) si--; drawSq(); };
   document.getElementById("sq-next").onclick = function () { if (si < 40) si++; drawSq(); };
@@ -715,14 +710,14 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     var mx = Math.max(li, lw), W = 1000, x0 = 260, bw = W - x0 - 20, s = svg(W, 110);
     function len(l) { return Math.max(3, Math.pow(10, l - mx) * bw); }
     var fits = lw <= li;
-    s.appendChild(el("text", { x: 0, y: 30 }, "intervalo entre quadrados"));
+    s.appendChild(el("text", { x: 0, y: 30 }, "interval between squares"));
     s.appendChild(el("rect", { x: x0, y: 16, width: len(li), height: 22, "class": "f-bg", stroke: "var(--fg)", "stroke-width": 2 }));
-    s.appendChild(el("text", { x: 0, y: 82 }, "janela que a RH garante"));
+    s.appendChild(el("text", { x: 0, y: 82 }, "window guaranteed by RH"));
     s.appendChild(el("rect", { x: x0, y: 68, width: len(lw), height: 22, "class": fits ? "f-green" : "f-rose" }));
     put("bar-viz", s);
-    if (fits) txt("bar-verdict", "Cabe: a RH garante um primo entre os quadrados.", "verdict ok");
-    else txt("bar-verdict", "Não cabe: a janela é " + Math.pow(10, lw - li).toFixed(1) + " vezes maior que o intervalo.", "verdict bad");
-    txt("bar-note", "intervalo ~ 2 g p = " + sci(li) + "      janela = 0.88 sqrt(x) ln x = " + sci(lw) + "\nCaberia só com g >= 0.88 ln p = " + (0.88 * lnp).toFixed(1) + ". Mas lacunas g <= 246 aparecem infinitas vezes.");
+    if (fits) txt("bar-verdict", "Fits: RH guarantees a prime between the squares.", "verdict ok");
+    else txt("bar-verdict", "Does not fit: the window is " + Math.pow(10, lw - li).toFixed(1) + " times larger than the interval.", "verdict bad");
+    txt("bar-note", "interval ~ 2 g p = " + sci(li) + "      window = 0.88 sqrt(x) ln x = " + sci(lw) + "\nIt would fit only for g >= 0.88 ln p = " + (0.88 * lnp).toFixed(1) + ". But gaps g <= 246 occur infinitely often.");
   }
   document.getElementById("bar-logp").oninput = drawBar;
   document.getElementById("bar-g").onchange = drawBar;
@@ -732,13 +727,13 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
   (function () {
     var s = svg(1060, 320);
     var nodes = [
-      { x: 530, y: 26, t: "uma falha de #458" },
-      { x: 220, y: 130, t: "dois quadrados na lacuna", c: "t-rose", st: "aberto / contém a barreira / <= (log X)^3" },
-      { x: 760, y: 120, t: "expoentes primos entre si" },
-      { x: 590, y: 210, t: "soma dos 1/a < 1", c: "t-green", st: "FECHADO" },
-      { x: 900, y: 200, t: "soma dos 1/a >= 1" },
-      { x: 780, y: 290, t: "trio u^2, y^3, z^5", c: "t-rose", st: "aberto / <= X^0.153" },
-      { x: 980, y: 290, t: "expoente >= 11", c: "t-rose", st: "aberto / <= X^0.069" }
+      { x: 530, y: 26, t: "a failure of #458" },
+      { x: 220, y: 130, t: "two squares in the gap", c: "t-rose", st: "open / contains the barrier / <= (log X)^3" },
+      { x: 760, y: 120, t: "pairwise coprime exponents" },
+      { x: 590, y: 210, t: "sum of 1/a < 1", c: "t-green", st: "CLOSED" },
+      { x: 900, y: 200, t: "sum of 1/a >= 1" },
+      { x: 780, y: 290, t: "trio u^2, y^3, z^5", c: "t-rose", st: "open / <= X^0.153" },
+      { x: 980, y: 290, t: "exponent >= 11", c: "t-rose", st: "open / <= X^0.069" }
     ];
     [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5], [4, 6]].forEach(function (e) {
       var a = nodes[e[0]], b = nodes[e[1]];
@@ -771,7 +766,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
   function edgesOf(lim) { var e = []; for (var i = 0; i < lim; i++) for (var j = i + 1; j < lim; j++) if (G.adj[i][j]) e.push([i, j]); return e; }
   var presets = [
     ["K2", function () { setGraph(2, [[0, 1]]); }],
-    ["P3 (gêmeos)", function () { setGraph(3, path(3)); }],
+    ["P3 (twins)", function () { setGraph(3, path(3)); }],
     ["P4", function () { setGraph(4, path(4)); }],
     ["C5", function () { setGraph(5, cyc(5)); }],
     ["K4", function () { setGraph(4, complete(4)); }],
@@ -782,7 +777,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     }]
   ];
   var pbox = document.getElementById("g-presets");
-  var plab = document.createElement("span"); plab.className = "dim"; plab.textContent = "exemplos:"; pbox.appendChild(plab);
+  var plab = document.createElement("span"); plab.className = "dim"; plab.textContent = "examples:"; pbox.appendChild(plab);
   presets.forEach(function (pr) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = pr[0]; b.onclick = pr[1]; pbox.appendChild(b);
   });
@@ -825,7 +820,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
       s.appendChild(el("line", { x1: G.pos[i][0], y1: G.pos[i][1], x2: G.pos[j][0], y2: G.pos[j][1], "class": "l-fg", "stroke-width": 1.6 }));
     for (i = 0; i < n; i++) {
       var sel = i === G.sel;
-      var c = el("circle", { cx: G.pos[i][0], cy: G.pos[i][1], r: 14, "class": sel ? "f-amber" : (bad[i] ? "f-rose" : "f-bg"), stroke: "var(--fg)", "stroke-width": 1.6, tabindex: 0, role: "button", "aria-label": "vértice " + i });
+      var c = el("circle", { cx: G.pos[i][0], cy: G.pos[i][1], r: 14, "class": sel ? "f-amber" : (bad[i] ? "f-rose" : "f-bg"), stroke: "var(--fg)", "stroke-width": 1.6, tabindex: 0, role: "button", "aria-label": "vertex " + i });
       c.style.cursor = "pointer";
       (function (v) {
         c.addEventListener("click", function () { clickV(v); });
@@ -846,8 +841,8 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     sp.appendChild(el("line", { x1: x0, y1: 60, x2: x1, y2: 60, "class": "l-dim", "stroke-width": 1 }));
     sp.appendChild(el("line", { x1: cx, y1: 6, x2: cx, y2: 68, "class": "l-dim", "stroke-width": 1 }));
     sp.appendChild(el("text", { x: cx, y: 86, "text-anchor": "middle", "class": "t-dim" }, "0"));
-    sp.appendChild(el("text", { x: x0, y: 86, "class": "t-dim" }, "<- negativos"));
-    sp.appendChild(el("text", { x: x1, y: 86, "text-anchor": "end", "class": "t-blue" }, "positivos ->"));
+    sp.appendChild(el("text", { x: x0, y: 86, "class": "t-dim" }, "<- negative"));
+    sp.appendChild(el("text", { x: x1, y: 86, "text-anchor": "end", "class": "t-blue" }, "positive ->"));
     var stack = {};
     ev.forEach(function (x) {
       var key = Math.round(x * 1e5), h = stack[key] || 0; stack[key] = h + 1;
@@ -856,15 +851,15 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     });
     put("g-spec", sp);
 
-    if (n > 0 && twins.length === 0 && iso.length === 0) txt("g-verdict", "Grafo reduzido com n+ = " + np + " e n- = " + nn + ".", "verdict ok");
+    if (n > 0 && twins.length === 0 && iso.length === 0) txt("g-verdict", "Reduced graph with n+ = " + np + " and n- = " + nn + ".", "verdict ok");
     else {
       var why = [];
-      if (twins.length) why.push(twins.map(function (tp) { return tp[0] + " e " + tp[1]; }).join(", ") + " são gêmeos (mesmos vizinhos)");
-      if (iso.length) why.push(iso.join(", ") + (iso.length > 1 ? " estão soltos" : " está solto"));
-      txt("g-verdict", "Não é reduzido: " + why.join("; ") + ".", "verdict bad");
+      if (twins.length) why.push(twins.map(function (tp) { return tp[0] + " and " + tp[1]; }).join(", ") + " are twins (same neighbours)");
+      if (iso.length) why.push(iso.join(", ") + (iso.length > 1 ? " are isolated" : " is isolated"));
+      txt("g-verdict", "Not reduced: " + why.join("; ") + ".", "verdict bad");
     }
-    txt("g-note", (G.sel >= 0 ? "vértice " + G.sel + " selecionado: clique em outro para ligar/desligar a aresta.\n" : "") +
-      "autovalores: " + ev.map(function (x) { return (Math.abs(x) < eps ? 0 : x).toFixed(2); }).join("  "));
+    txt("g-note", (G.sel >= 0 ? "vertex " + G.sel + " selected: click another one to add/remove the edge.\n" : "") +
+      "eigenvalues: " + ev.map(function (x) { return (Math.abs(x) < eps ? 0 : x).toFixed(2); }).join("  "));
   }
   function clickV(v) {
     if (G.sel === -1) G.sel = v;
@@ -885,9 +880,9 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
       s.appendChild(r);
       s.appendChild(el("text", { x: x + 35, y: y0 - h - 10, "text-anchor": "middle", "class": "t-big" }, open ? "11" : String(d[1])));
       s.appendChild(el("text", { x: x + 35, y: y0 + 20, "text-anchor": "middle" }, "n- = " + d[0]));
-      if (open) s.appendChild(el("text", { x: x + 35, y: y0 - h / 2 + 5, "text-anchor": "middle", "class": "t-green" }, "novo"));
+      if (open) s.appendChild(el("text", { x: x + 35, y: y0 - h / 2 + 5, "text-anchor": "middle", "class": "t-green" }, "new"));
     });
-    s.appendChild(el("text", { x: 0, y: 16, "class": "t-dim" }, "maior n+ possível"));
+    s.appendChild(el("text", { x: 0, y: 16, "class": "t-dim" }, "largest possible n+"));
     put("known-viz", s);
   })();
 
@@ -910,7 +905,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     rows.forEach(function (row, lv) {
       var y = 30 + lv * 62;
       row.forEach(function (nd) { nd.y = y; if (nd.parent) s.appendChild(el("line", { x1: nd.parent.x, y1: nd.parent.y, x2: nd.x, y2: y, "class": "l-dim", "stroke-width": 1 })); });
-      s.appendChild(el("text", { x: 0, y: y + 5, "class": "t-dim" }, (lv + 1) + " vértice" + (lv ? "s" : "")));
+      s.appendChild(el("text", { x: 0, y: y + 5, "class": "t-dim" }, (lv + 1) + " vert" + (lv ? "ices" : "ex")));
     });
     rows.forEach(function (row) {
       row.forEach(function (nd) {
@@ -934,12 +929,12 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
   /* ---------- lab org chart ---------- */
   (function () {
     var s = svg(1000, 250);
-    var top = { x: 500, y: 34, t: "coordenador (Claude)", c: "t-big" };
+    var top = { x: 500, y: 34, t: "coordinator (Claude)", c: "t-big" };
     var fronts = [
-      { x: 120, t: "inércia n- = 4", h: ["reexecução independente"] },
-      { x: 370, t: "fila do batedor", h: ["próximo alvo"] },
-      { x: 630, t: "threshold", h: ["prova", "verificador"] },
-      { x: 880, t: "concluídas", h: ["cazenave c2: falsa", "razão laplaciana"] }
+      { x: 120, t: "inertia n- = 4", h: ["independent re-run"] },
+      { x: 370, t: "scout queue", h: ["next target"] },
+      { x: 630, t: "threshold", h: ["proof", "verifier"] },
+      { x: 880, t: "finished", h: ["cazenave c2: false", "laplacian ratio"] }
     ];
     s.appendChild(el("text", { x: top.x, y: top.y, "text-anchor": "middle", "class": "t-big" }, top.t));
     fronts.forEach(function (f) {
@@ -965,7 +960,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
       s.appendChild(el("text", { x: x0 - 8, y: Y(v) + 4, "text-anchor": "end", "class": "t-dim" }, v.toFixed(1)));
     });
     [2, 10, 20, 30, 40].forEach(function (n) { s.appendChild(el("text", { x: X(n), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, String(n))); });
-    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "número de vértices n do caminho"));
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "number of vertices n of the path"));
     var la = "", mu = "", minGap = 9;
     for (var n = 2; n <= nmax; n++) {
       var l2 = 2 * Math.cos(2 * Math.PI / (n + 1)), m2 = 2 * Math.cos(Math.PI / n);
@@ -976,7 +971,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     s.appendChild(el("path", { d: mu, fill: "none", stroke: "var(--fg)", "stroke-width": 2 }));
     s.appendChild(el("path", { d: la, fill: "none", stroke: "var(--blue)", "stroke-width": 2 }));
     put("cz-viz", s);
-    txt("cz-verdict", "A curva azul fica sempre abaixo da branca, mas a folga cai até " + (2 * Math.cos(Math.PI / nmax) - 2 * Math.cos(2 * Math.PI / (nmax + 1))).toFixed(4) + " em n = " + nmax + ": não há espaço para melhorar a constante 2.");
+    txt("cz-verdict", "The blue curve stays below the white one, but the slack drops to " + (2 * Math.cos(Math.PI / nmax) - 2 * Math.cos(2 * Math.PI / (nmax + 1))).toFixed(4) + " at n = " + nmax + ": on paths the constant 2 cannot be increased.");
   })();
 
   /* ---------- cazenave: counterexample drawing ---------- */
@@ -988,9 +983,9 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     };
     var E = [["a0","a2"],["a0","a3"],["a1","a2"],["a1","a3"],["a2","a3"],["b0","b2"],["b0","b3"],["b1","b2"],["b1","b3"],["b2","b3"],["a1","p1"],["p1","p2"],["p2","p3"],["p3","b1"]];
     var s = svg(880, 240);
-    s.appendChild(el("text", { x: 150, y: 228, "text-anchor": "middle", "class": "t-blue" }, "diamante"));
-    s.appendChild(el("text", { x: 440, y: 150, "text-anchor": "middle", "class": "t-dim" }, "caminho"));
-    s.appendChild(el("text", { x: 730, y: 228, "text-anchor": "middle", "class": "t-blue" }, "diamante"));
+    s.appendChild(el("text", { x: 150, y: 228, "text-anchor": "middle", "class": "t-blue" }, "diamond"));
+    s.appendChild(el("text", { x: 440, y: 150, "text-anchor": "middle", "class": "t-dim" }, "path"));
+    s.appendChild(el("text", { x: 730, y: 228, "text-anchor": "middle", "class": "t-blue" }, "diamond"));
     E.forEach(function (e) {
       var u = P[e[0]], v = P[e[1]], dia = e[0][0] !== "p" && e[1][0] !== "p" && e[0][0] === e[1][0];
       s.appendChild(el("line", { x1: u[0], y1: u[1], x2: v[0], y2: v[1], stroke: dia ? "var(--blue)" : "var(--fg)", "stroke-width": 2 }));
@@ -1007,7 +1002,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     var W = 1000, H = 300, x0 = 70, y0 = 210, sc = 230, s = svg(W, H);
     function Y(v) { return y0 - v * sc; }
     s.appendChild(el("rect", { x: x0, y: y0, width: W - x0 - 20, height: 60, "class": "f-rose", "fill-opacity": 0.12 }));
-    s.appendChild(el("text", { x: W - 24, y: y0 + 50, "text-anchor": "end", "class": "t-rose" }, "abaixo de zero: conjectura falha"));
+    s.appendChild(el("text", { x: W - 24, y: y0 + 50, "text-anchor": "end", "class": "t-rose" }, "below zero: the conjecture fails"));
     s.appendChild(el("line", { x1: x0, y1: y0, x2: W - 20, y2: y0, "class": "l-fg", "stroke-width": 1 }));
     s.appendChild(el("text", { x: x0 - 8, y: y0 + 4, "text-anchor": "end", "class": "t-dim" }, "0"));
     var bw = (W - x0 - 40) / d.length;
@@ -1034,12 +1029,12 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     c.forEach(function (p, i) {
       var x = x0 + 6 + i * bw, top = Y(Math.max(p[1], 1.2)), hl = p[0] === 15;
       var r = el("rect", { x: x, y: top, width: bw * 0.7, height: y0 - top, "class": hl ? "f-amber" : "f-blue" });
-      r.appendChild(el("title", {}, p[0] + " vértices: " + p[1].toLocaleString("pt-BR") + " grafos"));
+      r.appendChild(el("title", {}, p[0] + " vertices: " + p[1].toLocaleString("en-US") + " graphs"));
       s.appendChild(r);
       if (p[0] % 5 === 0) s.appendChild(el("text", { x: x + bw * 0.35, y: y0 + 18, "text-anchor": "middle", "class": "t-dim" }, String(p[0])));
     });
-    s.appendChild(el("text", { x: x0 + 6 + 10 * bw + bw * 0.35, y: Y(25533471) - 10, "text-anchor": "middle", "class": "t-blue" }, "15 vértices: aqui moram os 2 grafos com n+ = 11"));
-    s.appendChild(el("text", { x: (x0 + W) / 2, y: y0 + 40, "text-anchor": "middle", "class": "t-dim" }, "número de vértices (escala log na altura)"));
+    s.appendChild(el("text", { x: x0 + 6 + 10 * bw + bw * 0.35, y: Y(25533471) - 10, "text-anchor": "middle", "class": "t-blue" }, "15 vertices: home of the 2 graphs with n+ = 11"));
+    s.appendChild(el("text", { x: (x0 + W) / 2, y: y0 + 40, "text-anchor": "middle", "class": "t-dim" }, "number of vertices (log scale on the height)"));
     put("cnt-viz", s);
   })();
 
@@ -1063,7 +1058,7 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
       s.appendChild(el("text", { x: x0 - 8, y: Y(v) + 4, "text-anchor": "end", "class": "t-dim" }, String(v)));
     });
     [2, 10, 20, 30, 40].forEach(function (n) { s.appendChild(el("text", { x: X(n), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, String(n))); });
-    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "número de vértices n"));
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "number of vertices n"));
     var dp = "", ds = "";
     for (var n = 2; n <= nmax; n++) {
       dp += (n === 2 ? "M" : "L") + X(n).toFixed(1) + " " + Y(piPath(n)).toFixed(1);
@@ -1071,8 +1066,8 @@ se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
     }
     s.appendChild(el("path", { d: ds, fill: "none", stroke: "var(--fg)", "stroke-width": 2 }));
     s.appendChild(el("path", { d: dp, fill: "none", stroke: "var(--blue)", "stroke-width": 2 }));
-    s.appendChild(el("text", { x: X(nmax) - 4, y: Y(piPath(nmax)) - 8, "text-anchor": "end", "class": "t-blue" }, "caminho: " + piPath(nmax).toFixed(1)));
-    s.appendChild(el("text", { x: X(nmax) - 4, y: Y(2) - 8, "text-anchor": "end" }, "estrela: 2"));
+    s.appendChild(el("text", { x: X(nmax) - 4, y: Y(piPath(nmax)) - 8, "text-anchor": "end", "class": "t-blue" }, "path: " + piPath(nmax).toFixed(1)));
+    s.appendChild(el("text", { x: X(nmax) - 4, y: Y(2) - 8, "text-anchor": "end" }, "star: 2"));
     put("lr-viz", s);
   })();
 })();
