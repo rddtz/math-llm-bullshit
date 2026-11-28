@@ -12,7 +12,8 @@ Results so far:
   Paper: papers/cazenave-c2.pdf
 - Akbari, Darougheh, de Lima, Tracina, Problem 2: exactly 12 connected graphs have
   m_G[0, d_1] = 3. Paper: papers/akbari-q.pdf
-- Max n+ of reduced graphs with n- = 4: our search gives 11 (pending independent verification).
+- Reduced graphs with n- = 4 have n+ <= 11; exactly two extremal graphs (one new).
+  Paper: papers/inertia-n4.pdf
 - Erdos #458: partial results (weak-Brocard barrier, RH structure, O(X^(1/5)) failures).
   Paper: papers/erdos-458.pdf
 

@@ -1,0 +1,20 @@
+time: command terminated abnormally
+     6813.57 real     17660.17 user       243.02 sys
+          3613769728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            11783414  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1440  voluntary context switches
+            35085782  involuntary context switches
+      80548668130703  instructions retired
+      40831073645560  cycles elapsed
+          5647947344  peak memory footprint
+time: signal: Invalid argument

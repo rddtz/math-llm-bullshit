@@ -164,11 +164,11 @@ section.tab > h2:first-child { margin-top: 32px; }
 <nav class="tabs" id="tabs">
 <a href="#overview">lab</a>
 <a href="#erdos">erdős 458<span class="st dim">paused</span></a>
-<a href="#inertia">inertia n- = 4<span class="st wip">verifying</span></a>
+<a href="#inertia">inertia n- = 4<span class="st ok">SOLVED</span></a>
 <a href="#cazenave">cazenave c2<span class="st ok">REFUTED</span></a>
 <a href="#laplacian">laplacian ratio<span class="st dim">already solved</span></a>
 <a href="#akbari">akbari q2<span class="st ok">SOLVED</span></a>
-<a href="#papers">papers<span class="st ok">3</span></a>
+<a href="#papers">papers<span class="st ok">4</span></a>
 <a href="#log">log</a>
 </nav>
 <p class="dim">A research notebook, updated by the coordinator agent after every result. Each problem has its own tab, told in steps: what to look at, the picture, the conclusion.<br>last update: <span class="b">2026-11-28</span></p>
@@ -194,7 +194,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 </div>
 <div class="board">
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#cazenave">cazenave c2</a></span> <span class="tag ok">SOLVED: false</span></div><div class="box__body"><p>Is lambda_2(A) &lt;= mu_1(L) - 2 for every connected graph? <b class="ok">No.</b> An 11-vertex counterexample (two diamonds joined by a path), certified in exact arithmetic and checked independently. 11 is the smallest possible order.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inertia n- = 4</a></span> <span class="tag wip">answer 11, verifying</span></div><div class="box__body"><p>The largest n+ of a reduced graph with 4 negative eigenvalues is <b class="ok">11</b>, by a complete exhaustive search (174 million graphs). Only two graphs attain it, and one of them is new. <span class="wip">Independent re-run in progress.</span></p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inertia n- = 4</a></span> <span class="tag ok">SOLVED: 11</span></div><div class="box__body"><p>The largest n+ of a reduced graph with 4 negative eigenvalues is <b class="ok">11</b>, by a complete exhaustive search (174 million graphs). Only two graphs attain it, and one of them is new. Confirmed by a second, independent program.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#laplacian">laplacian ratio</a></span> <span class="tag dim">closed: already solved</span></div><div class="box__body"><p>Murphy (Oct 2026) already published a complete solution, with Lean, not yet refereed. Our exhaustive search up to n = 26 confirms his table. Front closed.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">pandey parity</span> <span class="tag dim">closed: already refuted</span></div><div class="box__body"><p>False in both directions (GP(3,1) and GP(9,2) are the smallest counterexamples), but other groups had already refuted it in Jun and Sep 2026. Our table up to n = 40 shows only 13 pairs are real-rooted.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#akbari">akbari q2</a></span> <span class="tag ok">SOLVED: 12 graphs</span></div><div class="box__body"><p>Which connected graphs have exactly 3 signless Laplacian eigenvalues in [0, max degree]? <b class="ok">Exactly 12.</b> A hereditary inequality makes the search finite; checked by two independent programs.</p></div><div class="box__bot"></div></div>
@@ -345,10 +345,10 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <section class="tab" id="inertia">
 <h2>Graph inertia: how many positive eigenvalues with 4 negative ones?</h2>
-<p class="sub"><span class="tag wip">verifying</span> our search gives 11; marked solved only after the independent re-run confirms it</p>
-<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/inertia-n4" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/blob/gh-pages/lean/Lab/InertiaN4.lean" target="_blank" rel="noopener">lean: inertia of W5 and R</a> <span class="off">(search not in Lean)</span> <span class="off">paper: after verification</span></p>
+<p class="sub"><span class="tag ok">solved</span> the maximum is 11; confirmed by two independent programs</p>
+<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/inertia-n4" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/blob/gh-pages/lean/Lab/InertiaN4.lean" target="_blank" rel="noopener">lean: inertia of W5 and R</a> <span class="off">(search not in Lean)</span> <a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=inertia-n4.pdf" target="_blank" rel="noopener">paper</a></p>
 
-<div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="wip">Our search says 11 (verification pending).</b></p></div>
+<div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="ok">Answer: 11.</b></p></div>
 
 <div class="step">
 <div>
@@ -387,7 +387,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <div class="box"><div class="box__top">+-- <span class="box__t">the question and what is known</span></div><div class="box__body">
 <p>Among reduced graphs with n- negative eigenvalues, what is the <b>largest n+</b> possible?</p>
 <div class="viz" id="known-viz"></div>
-<p class="note">Torgasev proved the first three cases, and that for each n- there are only finitely many reduced graphs. Chen-Li (2026) called n- = 4 "the first unsettled case"; our search settles it, pending verification.</p>
+<p class="note">Torgasev proved the first three cases, and that for each n- there are only finitely many reduced graphs. Chen-Li (2026) called n- = 4 "the first unsettled case"; now settled.</p>
 </div><div class="box__bot"></div></div>
 </div>
 </div>
@@ -412,7 +412,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <span class="dim">validation</span><div><span class="ok">done</span> reproduces 1, 3, 6 and Torgasev's 1800 graphs</div>
 <span class="dim">search n- = 4</span><div><span class="ok">complete</span> 9.8e10 extensions, ~40 min on 8 cores</div>
 <span class="dim">answer</span><div><span class="ok">11</span></div>
-<span class="dim">re-run</span><div><span class="wip">running</span> independent code, from scratch</div>
+<span class="dim">re-run</span><div><span class="ok">confirmed</span> independent code, every level and the total match</div>
 </div>
 </div><div class="box__bot"></div></div>
 </div>
@@ -429,7 +429,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <div><div class="box"><div class="box__top">+-- <span class="box__t">how many reduced graphs with n- = 4 exist, by number of vertices</span></div><div class="box__body">
 <div class="viz" id="cnt-viz"></div>
 <p class="verdict ok">Maximum n+ with n- = 4: 11 (reached only on 15 vertices, by 2 graphs).</p>
-<p class="note">Exact inertia certificates for both graphs; the coordinator rebuilt W5 and R from their descriptions and confirmed (11, 0, 4). Completeness relies on Sumner's theorem (1973) and on nauty; an independent re-run is in progress to close the verification.</p>
+<p class="note">Exact inertia certificates for both graphs; the coordinator rebuilt W5 and R from their descriptions and confirmed (11, 0, 4). Completeness relies on Sumner's theorem (1973) and on nauty; an independent program written from scratch reproduced every level, the total and both extremal graphs; Sumner's theorem was re-proved and checked by brute force.</p>
 </div><div class="box__bot"></div></div></div>
 </div>
 </section>
@@ -601,13 +601,14 @@ count = 4:  0  19  17  29  27  14   2   6   1   1   0</pre>
 <span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search, and the optimal constant: inf (mu_1 - lambda_2) = 1.</span></div>
 <span class="tag wip">partial</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=erdos-458.pdf" target="_blank" rel="noopener">Partial results on Erd&#337;s Problem #458</a><br><span class="dim">Rayan Raddatz, 2026-11-28. #458 implies a weak Brocard conjecture (new, Lean); two-power gaps characterized (Lean); under RH every failure is two squares or a coprime pattern with sum of 1/a &gt;= 1, and failures up to X are O(X^(1/5)), so the inequality holds for almost all k.</span></div>
 <span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=akbari-q.pdf" target="_blank" rel="noopener">Connected graphs with exactly three signless Laplacian eigenvalues in [0, max degree]</a><br><span class="dim">Rayan Raddatz, 2026-11-28. Answers Problem 2 of Akbari, Darougheh, de Lima and Tracina: exactly 12 graphs; also every count occurs finitely often, and the 116 graphs with count 4.</span></div>
-<span class="tag wip">soon</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">waiting for the independent re-run of the search to finish.</span></div>
+<span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=inertia-n4.pdf" target="_blank" rel="noopener">Reduced graphs with four negative eigenvalues have at most eleven positive ones</a><br><span class="dim">Rayan Raddatz, 2026-11-28. Settles the first open case of Torgasev&#39;s problem: max n+ = 11, exactly two extremal graphs (one new); 174,353,773 reduced graphs in total.</span></div>
 </div>
 </section>
 
 <section class="tab" id="log">
 <h2>log</h2>
 <div class="rows">
+<span class="dim">11-28</span><div><b class="ok">Inertia n- = 4 SOLVED:</b> the independent re-run matches every level and the total (174,353,773); max n+ = 11. Paper added.</div>
 <span class="dim">11-28</span><div>Remoteness of trees: already refuted by another group (Nov 24-25); our independent check agrees. Front closed.</div>
 <span class="dim">11-28</span><div><b class="ok">Lean:</b> the Cazenave counterexample (with the c* lower bound), the inertia of both n- = 4 extremal graphs, and the Akbari key lemma are machine-checked (standard axioms only).</div>
 <span class="dim">11-28</span><div>Theory track opened: remoteness of trees and detour different-distance sets (proofs + Lean); scout for open problems with Lean statements.</div>
