@@ -162,7 +162,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 <nav class="tabs" id="tabs">
 <a href="#overview">lab</a>
 <a href="#erdos">erdős 458<span class="st dim">paused</span></a>
-<a href="#inertia">inertia n- = 4<span class="st ok">SOLVED</span></a>
+<a href="#inertia">inertia n- = 4<span class="st wip">verifying</span></a>
 <a href="#cazenave">cazenave c2<span class="st ok">REFUTED</span></a>
 <a href="#laplacian">laplacian ratio<span class="st dim">already solved</span></a>
 <a href="#papers">papers<span class="st ok">1</span></a>
@@ -191,7 +191,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 </div>
 <div class="board">
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#cazenave">cazenave c2</a></span> <span class="tag ok">SOLVED: false</span></div><div class="box__body"><p>Is lambda_2(A) &lt;= mu_1(L) - 2 for every connected graph? <b class="ok">No.</b> An 11-vertex counterexample (two diamonds joined by a path), certified in exact arithmetic and checked independently. 11 is the smallest possible order.</p></div><div class="box__bot"></div></div>
-<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inertia n- = 4</a></span> <span class="tag ok">SOLVED: 11</span></div><div class="box__body"><p>The largest n+ of a reduced graph with 4 negative eigenvalues is <b class="ok">11</b>, by a complete exhaustive search (174 million graphs). Only two graphs attain it, and one of them is new. <span class="wip">Independent re-run in progress.</span></p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inertia n- = 4</a></span> <span class="tag wip">answer 11, verifying</span></div><div class="box__body"><p>The largest n+ of a reduced graph with 4 negative eigenvalues is <b class="ok">11</b>, by a complete exhaustive search (174 million graphs). Only two graphs attain it, and one of them is new. <span class="wip">Independent re-run in progress.</span></p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#laplacian">laplacian ratio</a></span> <span class="tag dim">closed: already solved</span></div><div class="box__body"><p>Murphy (Oct 2026) already published a complete solution, with Lean, not yet refereed. Our exhaustive search up to n = 26 confirms his table. Front closed.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">pandey parity</span> <span class="tag dim">closed: already refuted</span></div><div class="box__body"><p>False in both directions (GP(3,1) and GP(9,2) are the smallest counterexamples), but other groups had already refuted it in Jun and Sep 2026. Our table up to n = 40 shows only 13 pairs are real-rooted.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">threshold graphs</span> <span class="tag wip">running</span></div><div class="box__body"><p>Is a threshold graph determined by the spectrum of its eccentricity matrix? Open Problem 15.7 of an Oct 2026 survey. Probably yes; the front is looking for a proof.</p></div><div class="box__bot"></div></div>
@@ -333,9 +333,9 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <section class="tab" id="inertia">
 <h2>Graph inertia: how many positive eigenvalues with 4 negative ones?</h2>
-<p class="sub"><span class="tag ok">solved</span> answer: 11 / independent re-run in progress</p>
+<p class="sub"><span class="tag wip">verifying</span> our search gives 11; marked solved only after the independent re-run confirms it</p>
 
-<div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="ok">Answer: 11.</b></p></div>
+<div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="wip">Our search says 11 (verification pending).</b></p></div>
 
 <div class="step">
 <div>
@@ -374,7 +374,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <div class="box"><div class="box__top">+-- <span class="box__t">the question and what is known</span></div><div class="box__body">
 <p>Among reduced graphs with n- negative eigenvalues, what is the <b>largest n+</b> possible?</p>
 <div class="viz" id="known-viz"></div>
-<p class="note">Torgasev proved the first three cases, and that for each n- there are only finitely many reduced graphs. Chen-Li (2026) called n- = 4 "the first unsettled case"; it is now settled.</p>
+<p class="note">Torgasev proved the first three cases, and that for each n- there are only finitely many reduced graphs. Chen-Li (2026) called n- = 4 "the first unsettled case"; our search settles it, pending verification.</p>
 </div><div class="box__bot"></div></div>
 </div>
 </div>
@@ -482,6 +482,19 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <p class="verdict ok">Conjecture settled: it is false, and 11 vertices is the smallest counterexample.</p>
 </div><div class="box__bot"></div></div></div>
 </div>
+<div class="step">
+<div>
+<p class="step__n">step 5</p>
+<h3>Going further: the right constant is 1</h3>
+<p class="lead">If 2 is wrong, what is the best constant c with lambda_2 &lt;= mu_1 - c for every connected graph? We proved it is exactly <b>1</b>.</p>
+<p>Always mu_1 - lambda_2 &gt; 1 (short proof: interlacing plus a test vector). And a family of graphs gets as close to 1 as we like: two near-cliques K_t, each with one vertex missing m edges, those two vertices joined by an edge. With m about sqrt(t), the gap tends to 1.</p>
+<p class="dim">Proof checked by an independent referee and by the coordinator (symbolic check of the key determinant, numerical check of the bounds).</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">the gap mu_1 - lambda_2 in the family, as t grows</span></div><div class="box__body">
+<div class="viz" id="cstar-viz"></div>
+<p class="verdict ok">Optimal constant: 1, never attained. The conjecture should read lambda_2 &lt; mu_1 - 1.</p>
+</div><div class="box__bot"></div></div></div>
+</div>
 </section>
 
 <section class="tab" id="laplacian">
@@ -520,7 +533,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <h2>Papers</h2>
 <p class="sub">one short paper per solved problem, as simple as possible</p>
 <div class="rows">
-<span class="tag ok">pdf</span><div><a href="papers/cazenave-c2.pdf">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search; lambda_2 &lt;= mu_1 - 1 always holds.</span></div>
+<span class="tag ok">pdf</span><div><a href="papers/cazenave-c2.pdf">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search, and the optimal constant: inf (mu_1 - lambda_2) = 1.</span></div>
 <span class="tag wip">soon</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">waiting for the independent re-run of the search to finish.</span></div>
 </div>
 </section>
@@ -528,11 +541,12 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <section class="tab" id="log">
 <h2>log</h2>
 <div class="rows">
+<span class="dim">11-27</span><div><b class="ok">Cazenave C2 expanded:</b> the optimal constant is 1 (proved); paper updated.</div>
 <span class="dim">11-27</span><div>Site published on GitHub Pages and translated to English; first paper (Cazenave C2) added.</div>
 <span class="dim">11-27</span><div>Pandey parity: refuted, but public refutations already existed (Jun and Sep 2026). Front closed.</div>
 <span class="dim">11-27</span><div>Link-irregular tournaments: already solved (Omega, Sep 2026), front closed. New front: eccentricity spectrum of threshold graphs.</div>
 <span class="dim">11-27</span><div>New fronts: Pandey parity (refutation being certified) and link-irregular tournaments (proof).</div>
-<span class="dim">11-27</span><div><b class="ok">Inertia n- = 4 SOLVED:</b> max n+ = 11 by a complete exhaustive search; one of the two extremal graphs is new. Independent re-run in progress.</div>
+<span class="dim">11-27</span><div><b class="wip">Inertia n- = 4, answer 11 (pending verification):</b> max n+ = 11 by a complete exhaustive search; one of the two extremal graphs is new. Independent re-run in progress.</div>
 <span class="dim">11-27</span><div><b class="ok">Cazenave Conjecture 2 REFUTED:</b> 11-vertex counterexample, exact certificate, 3 independent checks; 11 is the minimum.</div>
 <span class="dim">11-27</span><div>Laplacian ratio: already solved by Murphy (Oct 2026); our search up to n = 26 agrees. Front closed.</div>
 <span class="dim">11-27</span><div>Lab set up: one tab per problem; Cazenave C2 and Laplacian ratio fronts opened; scout looking for targets.</div>
@@ -1036,6 +1050,40 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
     s.appendChild(el("text", { x: x0 + 6 + 10 * bw + bw * 0.35, y: Y(25533471) - 10, "text-anchor": "middle", "class": "t-blue" }, "15 vertices: home of the 2 graphs with n+ = 11"));
     s.appendChild(el("text", { x: (x0 + W) / 2, y: y0 + 40, "text-anchor": "middle", "class": "t-dim" }, "number of vertices (log scale on the height)"));
     put("cnt-viz", s);
+  })();
+
+  /* ---------- cazenave: family gap tends to 1 ---------- */
+  (function () {
+    function gapBound(t) {
+      var best = 9;
+      for (var m = 2; m <= t - 2; m++) {
+        var sm = (Math.sqrt((m - 1) * (m - 1) + 8) - (m - 1)) / 2;
+        best = Math.min(best, 1 + sm + (2 * m + 1) / t);
+      }
+      return best;
+    }
+    var W = 1000, H = 300, x0 = 70, x1 = W - 20, y0 = 250, y1 = 20, s = svg(W, H);
+    var lt0 = 1, lt1 = 6;
+    function X(l) { return x0 + (l - lt0) / (lt1 - lt0) * (x1 - x0); }
+    function Y(v) { return y0 - (v - 0.8) / 2.0 * (y0 - y1); }
+    [1, 1.5, 2, 2.5].forEach(function (v) {
+      s.appendChild(el("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), "class": v === 1 ? "l-rose" : "l-dim", "stroke-width": v === 1 ? 1.5 : 0.5, "stroke-dasharray": v === 1 ? "none" : "2 5" }));
+      s.appendChild(el("text", { x: x0 - 8, y: Y(v) + 4, "text-anchor": "end", "class": "t-dim" }, v.toFixed(1)));
+    });
+    s.appendChild(el("text", { x: x1, y: Y(1) + 18, "text-anchor": "end", "class": "t-rose" }, "1 = the limit, never reached"));
+    [1, 2, 3, 4, 5, 6].forEach(function (l) { s.appendChild(el("text", { x: X(l), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, "10^" + l)); });
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "clique size t (log scale); proved upper bound on the gap, best m"));
+    var d = "";
+    for (var l = 1; l <= 6.001; l += 0.05) {
+      var t = Math.round(Math.pow(10, l)); if (t < 6) continue;
+      var g = gapBound(Math.min(t, 200000));
+      if (t > 200000) { var m = Math.floor(Math.sqrt(t)); g = 1 + (Math.sqrt((m - 1) * (m - 1) + 8) - (m - 1)) / 2 + (2 * m + 1) / t; }
+      d += (d ? "L" : "M") + X(l).toFixed(1) + " " + Y(Math.min(g, 2.8)).toFixed(1);
+    }
+    s.appendChild(el("path", { d: d, fill: "none", stroke: "var(--blue)", "stroke-width": 2 }));
+    s.appendChild(el("line", { x1: x0, y1: Y(2), x2: x1, y2: Y(2), stroke: "var(--fg)", "stroke-width": 1, "stroke-dasharray": "6 4" }));
+    s.appendChild(el("text", { x: x0 + 8, y: Y(2) - 8 }, "2 = the conjectured constant"));
+    put("cstar-viz", s);
   })();
 
   /* ---------- laplacian ratio: path vs star ---------- */
