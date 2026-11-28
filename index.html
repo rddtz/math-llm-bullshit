@@ -1146,10 +1146,19 @@ count:  1  2  4  10  20  41  25  7  2  <span class="ok">0</span></pre>
       return { n: n, E: E };
     }
     var list = [["CF","K1,3"],["CU","P4"],["CV","paw"],["C]","C4"],["C^","K4-e"],["C~","K4"],["DQo","P5"],["EEh_","C6"],["EUZO","n=6"],["FEhv?","n=7"],["GCR`r_","Wagner - spoke"],["GCrb`o","Wagner"]];
+    /* vertex orders along a Hamiltonian cycle/path, precomputed */
+    var LAY = {"CF": ["star", 3], "CU": ["line", [1, 3, 0, 2]], "CV": ["circle", [0, 2, 3, 1]], "C]": ["circle", [0, 2, 1, 3]], "C^": ["circle", [0, 2, 1, 3]], "C~": ["circle", [0, 1, 2, 3]], "DQo": ["line", [2, 0, 4, 1, 3]], "EEh_": ["circle", [0, 3, 1, 5, 2, 4]], "EUZO": ["circle", [0, 2, 4, 1, 3, 5]], "FEhv?": ["circle", [0, 3, 5, 1, 6, 2, 4]], "GCR`r_": ["circle", [0, 3, 6, 4, 1, 7, 2, 5]], "GCrb`o": ["circle", [0, 3, 6, 1, 4, 7, 2, 5]]};
     var cols = 6, cw = 160, chh = 170, s = svg(cols * cw, 2 * chh);
     list.forEach(function (it, idx) {
-      var G = g6(it[0]), cx = (idx % cols) * cw + cw / 2, cy = Math.floor(idx / cols) * chh + 70, r = 48, P = [];
-      for (var i = 0; i < G.n; i++) { var t = -Math.PI / 2 + 2 * Math.PI * i / G.n; P.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); }
+      var G = g6(it[0]), cx = (idx % cols) * cw + cw / 2, cy = Math.floor(idx / cols) * chh + 70, r = 48, P = new Array(G.n), lay = LAY[it[0]], i, t;
+      if (lay[0] === "star") {
+        var c = lay[1], k = 0; P[c] = [cx, cy];
+        for (i = 0; i < G.n; i++) if (i !== c) { t = -Math.PI / 2 + 2 * Math.PI * k / (G.n - 1); P[i] = [cx + r * Math.cos(t), cy + r * Math.sin(t)]; k++; }
+      } else if (lay[0] === "line") {
+        lay[1].forEach(function (v, j) { P[v] = [cx - r + 2 * r * j / (G.n - 1), cy]; });
+      } else {
+        lay[1].forEach(function (v, j) { t = -Math.PI / 2 + 2 * Math.PI * j / G.n; P[v] = [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
+      }
       G.E.forEach(function (e) { s.appendChild(el("line", { x1: P[e[0]][0], y1: P[e[0]][1], x2: P[e[1]][0], y2: P[e[1]][1], stroke: "var(--blue)", "stroke-width": 1.5 })); });
       P.forEach(function (q) { s.appendChild(el("circle", { cx: q[0], cy: q[1], r: 5, "class": "f-bg", stroke: "var(--fg)", "stroke-width": 1.5 })); });
       s.appendChild(el("text", { x: cx, y: cy + r + 30, "text-anchor": "middle", "class": "t-dim" }, it[1]));
