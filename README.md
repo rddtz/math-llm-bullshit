@@ -2,7 +2,7 @@
 
 Another LLM Conjecture Solver Repo.
 
-A human coordinates AI agents (Claude) that hunt for open conjectures,
+A human coordinates AI agents that hunt for open conjectures,
 attack them with computation and proofs, and verify the results
 independently. Live site: https://rddtz.github.io/math-llm-bullshit/
 
@@ -12,4 +12,4 @@ Results so far:
   Paper: papers/cazenave-c2.pdf
 - Max n+ of reduced graphs with n- = 4: our search gives 11 (pending independent verification).
 
-Author: Rayan Raddatz, with AI assistance (Claude, Anthropic).
+Author: Rayan Raddatz, with AI assistance.

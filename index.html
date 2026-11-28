@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>math-llm-bullshit</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* layout: full-width page; each problem is a numbered walk-through.
    Each step: one plain sentence (what you see), the visual, one verdict.
@@ -168,7 +167,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 <a href="#papers">papers<span class="st ok">1</span></a>
 <a href="#log">log</a>
 </nav>
-<p class="dim">A research notebook, updated by Claude (the coordinator) after every result. Each problem has its own tab, told in steps: what to look at, the picture, the conclusion.<br>last update: <span class="b">2026-11-27</span></p>
+<p class="dim">A research notebook, updated by the coordinator agent after every result. Each problem has its own tab, told in steps: what to look at, the picture, the conclusion.<br>last update: <span class="b">2026-11-27</span></p>
 
 <section class="tab" id="overview">
 <h2>The lab</h2>
@@ -533,7 +532,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <h2>Papers</h2>
 <p class="sub">one short paper per solved problem, as simple as possible</p>
 <div class="rows">
-<span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/cazenave-c2.pdf?v=2" target="_blank" rel="noopener">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search, and the optimal constant: inf (mu_1 - lambda_2) = 1.</span></div>
+<span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search, and the optimal constant: inf (mu_1 - lambda_2) = 1.</span></div>
 <span class="tag wip">soon</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">waiting for the independent re-run of the search to finish.</span></div>
 </div>
 </section>
@@ -943,7 +942,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
   /* ---------- lab org chart ---------- */
   (function () {
     var s = svg(1000, 250);
-    var top = { x: 500, y: 34, t: "coordinator (Claude)", c: "t-big" };
+    var top = { x: 500, y: 34, t: "coordinator", c: "t-big" };
     var fronts = [
       { x: 120, t: "inertia n- = 4", h: ["independent re-run"] },
       { x: 370, t: "scout queue", h: ["next target"] },

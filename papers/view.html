@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paper - math-llm-bullshit</title>
+<style>
+/* minimal pdf.js viewer: renders each page to a canvas (avoids the browser PDF plugin) */
+:root { color-scheme: dark; --bg: #0a0a0a; --fg: #d6d3cc; --dim: #66645f; --amber: #d9a557; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 Menlo, ui-monospace, monospace; }
+header { position: sticky; top: 0; background: var(--bg); padding: 10px max(16px, 4vw); border-bottom: 1px dashed #333; display: flex; flex-wrap: wrap; gap: 4px 3ch; }
+a { color: var(--fg); text-decoration-color: var(--dim); }
+a:hover { color: var(--amber); }
+#pages { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; }
+canvas { max-width: min(100%, 900px); height: auto; background: #fff; box-shadow: 0 0 0 1px #333; }
+#msg { color: var(--dim); padding: 16px max(16px, 4vw); }
+</style>
+</head>
+<body>
+<header><a href="../">&lt;- back to the site</a><a id="raw" href="#">download pdf</a></header>
+<div id="msg">loading...</div>
+<div id="pages"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var f = new URLSearchParams(location.search).get("f") || "";
+  if (!/^[a-z0-9-]+\.pdf$/.test(f)) { document.getElementById("msg").textContent = "unknown paper"; return; }
+  var url = f + "?v=" + Date.now();
+  document.getElementById("raw").href = f;
+  document.title = f.replace(".pdf", "") + " - math-llm-bullshit";
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  pdfjsLib.getDocument(url).promise.then(function (pdf) {
+    document.getElementById("msg").hidden = true;
+    var box = document.getElementById("pages"), scale = 2;
+    function render(i) {
+      if (i > pdf.numPages) return;
+      pdf.getPage(i).then(function (page) {
+        var vp = page.getViewport({ scale: scale }), c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height; box.appendChild(c);
+        page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () { render(i + 1); });
+      });
+    }
+    render(1);
+  }).catch(function (e) { document.getElementById("msg").textContent = "could not load the paper: " + e; });
+})();
+</script>
+</body>
+</html>
