@@ -168,7 +168,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 <a href="#cazenave">cazenave c2<span class="st ok">REFUTED</span></a>
 <a href="#laplacian">laplacian ratio<span class="st dim">already solved</span></a>
 <a href="#akbari">akbari q2<span class="st ok">SOLVED</span></a>
-<a href="#papers">papers<span class="st ok">2</span></a>
+<a href="#papers">papers<span class="st ok">3</span></a>
 <a href="#log">log</a>
 </nav>
 <p class="dim">A research notebook, updated by the coordinator agent after every result. Each problem has its own tab, told in steps: what to look at, the picture, the conclusion.<br>last update: <span class="b">2026-11-27</span></p>
@@ -209,7 +209,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 <section class="tab" id="erdos">
 <h2>Erdős #458: does the lcm grow slowly between primes?</h2>
 <p class="sub"><span class="tag dim">paused</span> strong partial results; a full proof runs into a classical open problem</p>
-<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean/erdos-458" target="_blank" rel="noopener">lean</a> <span class="off">partial-results paper: in progress</span></p>
+<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean/erdos-458" target="_blank" rel="noopener">lean</a> <a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=erdos-458.pdf" target="_blank" rel="noopener">partial-results paper</a></p>
 
 <div class="tldr"><p><b>In one sentence:</b> going from one prime to the next, the lcm of 1, 2, ..., n gets multiplied by the bases of some prime powers. Erdős asked whether this total factor always stays <b>smaller than the prime we started from</b>.</p></div>
 
@@ -327,6 +327,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <span class="tag ok">lean</span><div>Given a gap bound c sqrt(p) log p with c &lt; 1: no gap contains two l-th powers, l &gt;= 3.</div>
 <span class="tag">paper rh</span><div>The case S &lt; 1 (sum of 1/a) never fails. Core in Lean.</div>
 <span class="tag">paper rh</span><div>Failures up to X: two squares &lt;&lt; (log X)^3; trio &lt;&lt; X^0.153; exponent &gt;= 11 &lt;&lt; X^0.069.</div>
+<span class="tag">paper rh</span><div>All failures up to X: O(X^(1/5)), so the inequality holds for almost all k.</div>
 <span class="tag">comp</span><div>No counterexample up to 1.84e19; no triple of primes u^2, y^3, z^5 close together up to 10^60.</div>
 <span class="tag">paper</span><div>Conditional: the 4th moment of Montgomery-Soundararajan closes the barrier for large n.</div>
 <span class="tag wip">heur</span><div>Trio at X^0.1397 by the determinant method; one lemma missing.</div>
@@ -577,6 +578,7 @@ count:  1  2  4  10  20  41  25  7  2  <span class="ok">0</span></pre>
 <p class="sub">one short paper per solved problem, as simple as possible</p>
 <div class="rows">
 <span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search, and the optimal constant: inf (mu_1 - lambda_2) = 1.</span></div>
+<span class="tag wip">partial</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=erdos-458.pdf" target="_blank" rel="noopener">Partial results on Erd&#337;s Problem #458</a><br><span class="dim">Rayan Raddatz, 2026-11-28. #458 implies a weak Brocard conjecture (new, Lean); two-power gaps characterized (Lean); under RH every failure is two squares or a coprime pattern with sum of 1/a &gt;= 1, and failures up to X are O(X^(1/5)), so the inequality holds for almost all k.</span></div>
 <span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=akbari-q.pdf" target="_blank" rel="noopener">Connected graphs with exactly three signless Laplacian eigenvalues in [0, max degree]</a><br><span class="dim">Rayan Raddatz, 2026-11-28. Answers Problem 2 of Akbari, Darougheh, de Lima and Tracina: exactly 12 graphs.</span></div>
 <span class="tag wip">soon</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">waiting for the independent re-run of the search to finish.</span></div>
 </div>
@@ -585,6 +587,7 @@ count:  1  2  4  10  20  41  25  7  2  <span class="ok">0</span></pre>
 <section class="tab" id="log">
 <h2>log</h2>
 <div class="rows">
+<span class="dim">11-28</span><div><b class="wip">Erd&#337;s #458 partial-results paper</b> (hard track): novelty checked against the archived problem page and forum; counting bounds refereed; one bound kept as a remark.</div>
 <span class="dim">11-28</span><div><b class="ok">Akbari et al. Problem 2 SOLVED:</b> exactly 12 connected graphs; paper added. Each problem now links its paper, Lean and code.</div>
 <span class="dim">11-27</span><div><b class="ok">Cazenave C2 expanded:</b> the optimal constant is 1 (proved); paper updated.</div>
 <span class="dim">11-27</span><div>Site published on GitHub Pages and translated to English; first paper (Cazenave C2) added.</div>
