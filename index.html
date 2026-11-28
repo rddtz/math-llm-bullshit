@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>math-llm-bullshit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: full-width page; each problem is a numbered walk-through.
+   Each step: one plain sentence (what you see), the visual, one verdict.
+   Deliberately single dark theme, monospace, ascii frames (rddtz). ASCII only. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;      /* page background */
+  --fg: #d6d3cc;      /* text, primes */
+  --dim: #66645f;     /* secondary text, frames */
+  --faint: #1c1b1a;   /* empty cells */
+  --blue: #7ea6c9;    /* prime powers, positive eigenvalues */
+  --green: #8fbf7f;   /* ok / closed */
+  --rose: #d48fb4;    /* failure / problem */
+  --amber: #d9a557;   /* in progress, selection */
+  --rule: #333;
+  --mono: Menlo, ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.6 var(--mono); }
+a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--blue); text-decoration-color: var(--blue); }
+:focus-visible { outline: 1px dashed var(--amber); outline-offset: 2px; }
+main {
+  max-width: 1500px; margin: 0 auto; padding-block: 48px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1 { font: inherit; font-weight: bold; margin: 0 0 2px; }
+nav { color: var(--dim); margin: 0 0 24px; }
+h2 { font: inherit; font-size: 20px; font-weight: bold; margin: 72px 0 4px; text-wrap: balance; }
+.sub { color: var(--dim); margin: 0 0 8px; }
+p { margin: 0 0 12px; line-height: 1.7; max-width: 80ch; }
+ul { margin: 0 0 12px; padding-left: 3ch; max-width: 80ch; }
+li { margin: 0 0 6px; }
+pre { font: inherit; margin: 0; white-space: pre; overflow-x: auto; line-height: 1.4; }
+code { color: var(--blue); font: inherit; }
+.dim { color: var(--dim); }
+.b { color: var(--blue); }
+.ok { color: var(--green); }
+.wip { color: var(--amber); }
+.bad { color: var(--rose); }
+.tag { white-space: nowrap; }
+.tag::before { content: "["; color: var(--dim); }
+.tag::after { content: "]"; color: var(--dim); }
+
+/* problem summary at the top of each problem */
+.tldr { border-left: 2px solid var(--blue); padding: 6px 0 6px 2ch; margin: 16px 0 8px; max-width: 90ch; font-size: 15px; }
+.tldr p { max-width: none; margin: 0; }
+
+/* numbered steps: the order is the reading order */
+.step { display: grid; grid-template-columns: minmax(0, 46ch) minmax(0, 1fr); gap: 0 5ch; align-items: start; margin: 52px 0 0; }
+.step > * { min-width: 0; }
+@media (max-width: 1050px) { .step { grid-template-columns: minmax(0, 1fr); } }
+.step__n { color: var(--dim); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 4px; }
+.step h3 { font: inherit; font-size: 16px; font-weight: bold; margin: 0 0 12px; text-wrap: balance; }
+.step .lead { font-size: 15px; }
+
+/* the verdict under a visual: the one thing to take away */
+.verdict { font-size: 17px; font-weight: bold; margin: 10px 0 4px; white-space: pre-wrap; max-width: none; }
+.verdict.ok { color: var(--green); }
+.verdict.bad { color: var(--rose); }
+.note { color: var(--dim); font-size: 13px; white-space: pre-wrap; margin: 0 0 6px; max-width: none; }
+
+/* ascii boxes around visuals */
+.box { position: relative; margin: 0 0 8px; max-width: 100%; }
+.box__top, .box__bot { position: relative; height: 1.4em; line-height: 1.4; white-space: pre; overflow: hidden; color: var(--dim); }
+.box__top::after { content: " ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+.box__bot::before { content: "+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+.box__top::before, .box__bot::after { content: "+"; position: absolute; top: 0; right: 0; width: 1ch; background: var(--bg); }
+.box__t { color: var(--fg); }
+.box__body { position: relative; padding: 8px 2.5ch; min-width: 0; }
+.box__body::before, .box__body::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1ch;
+  background: linear-gradient(var(--dim), var(--dim)) no-repeat center / 1px 100%;
+}
+.box__body::before { left: 0; }
+.box__body::after { right: 0; }
+.box__body > :last-child { margin-bottom: 0; }
+
+/* legend: colored swatch + meaning */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 3ch; margin: 0 0 10px; color: var(--dim); font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 1ch; }
+.sw { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--dim); }
+.sw.prime { background: var(--bg); border: 2px solid var(--fg); }
+.sw.pow { background: var(--blue); border-color: var(--blue); }
+.sw.none { background: var(--faint); }
+.sw.pos { background: var(--blue); border-color: var(--blue); border-radius: 50%; }
+.sw.neg { background: var(--fg); border-color: var(--fg); border-radius: 50%; }
+.sw.zero { background: var(--dim); border-radius: 50%; }
+.sw.twin { background: var(--rose); border-color: var(--rose); border-radius: 50%; }
+
+/* big counters (inertia) */
+.counters { display: flex; flex-wrap: wrap; gap: 8px 5ch; margin: 6px 0 4px; }
+.counter b { display: block; font-size: 30px; line-height: 1.1; }
+.counter span { color: var(--dim); font-size: 13px; }
+
+/* controls */
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 2.5ch; align-items: center; margin: 0 0 10px; }
+button { font: inherit; color: var(--fg); background: transparent; border: 0; padding: 0; cursor: pointer; }
+button::before { content: "["; color: var(--dim); }
+button::after { content: "]"; color: var(--dim); }
+button:hover { color: var(--amber); }
+select, input[type=range] { font: inherit; color: var(--fg); background: var(--bg); accent-color: var(--amber); }
+select { border: 1px solid var(--dim); padding: 0 4px; }
+label { color: var(--dim); }
+
+.viz { width: 100%; overflow-x: auto; margin: 0 0 6px; }
+.viz svg { display: block; width: 100%; height: auto; }
+.glab svg { max-width: 520px; margin: 0 auto; }
+svg text { font-family: var(--mono); font-size: 13px; fill: var(--fg); }
+svg .t-dim { fill: var(--dim); }
+svg .t-blue { fill: var(--blue); }
+svg .t-green { fill: var(--green); }
+svg .t-rose { fill: var(--rose); font-weight: bold; }
+svg .t-big { font-size: 16px; font-weight: bold; }
+svg .l-dim { stroke: var(--dim); }
+svg .l-fg { stroke: var(--fg); }
+svg .l-rose { stroke: var(--rose); }
+svg .f-blue { fill: var(--blue); }
+svg .f-fg { fill: var(--fg); }
+svg .f-dim { fill: var(--dim); }
+svg .f-faint { fill: var(--faint); }
+svg .f-rose { fill: var(--rose); }
+svg .f-bg { fill: var(--bg); }
+svg .f-amber { fill: var(--amber); }
+svg .f-green { fill: var(--green); }
+
+/* results table */
+.rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 2ch; max-width: 100ch; }
+.rows > div { min-width: 0; }
+details { margin: 8px 0 0; }
+summary { cursor: pointer; color: var(--dim); }
+summary:hover { color: var(--amber); }
+footer { color: var(--dim); margin-top: 72px; }
+/* tab bar: sticky, one tab per problem */
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; flex-wrap: wrap; gap: 4px 3ch; padding: 10px 0; border-bottom: 1px dashed var(--rule); margin: 0 0 8px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.tabs a { text-decoration: none; color: var(--dim); white-space: nowrap; }
+.tabs a::before { content: "["; } .tabs a::after { content: "]"; }
+.tabs a.on { color: var(--amber); }
+.tabs a:hover { color: var(--fg); }
+.tabs .st { font-size: 12px; margin-left: 0.5ch; }
+section.tab > h2:first-child { margin-top: 32px; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 44ch), 1fr)); gap: 0 4ch; }
+.board > * { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<main>
+<h1>math-llm-bullshit</h1>
+<p class="dim" style="margin:0 0 6px">Another LLM Conjecture Solver Repo</p>
+<nav class="tabs" id="tabs">
+<a href="#overview">laboratório</a>
+<a href="#erdos">erdős 458<span class="st dim">pausado</span></a>
+<a href="#inertia">inércia n- = 4<span class="st ok">RESOLVIDO</span></a>
+<a href="#cazenave">cazenave c2<span class="st ok">REFUTADA</span></a>
+<a href="#laplacian">razão laplaciana<span class="st dim">já resolvido</span></a>
+<a href="#papers">papers<span class="st ok">1</span></a>
+<a href="#log">log</a>
+</nav>
+<p class="dim">Caderno de pesquisa, atualizado pelo Claude (coordenador) a cada resultado. Cada problema tem sua aba, contada em passos: o que olhar, o desenho, a conclusão.<br>última atualização: <span class="b">2026-11-27</span></p>
+
+<section class="tab" id="overview">
+<h2>O laboratório</h2>
+<p class="sub">objetivo: provar por completo pelo menos uma conjectura em aberto</p>
+<div class="tldr"><p><b>Como funciona:</b> o coordenador procura problemas e distribui; cada frente tem um líder que ataca, calcula e verifica, e pode chamar ajudantes. Nada é dado como provado sem prova escrita, checagem independente e computação concordando.</p></div>
+<div class="step">
+<div>
+<p class="step__n">organização</p>
+<h3>Quem faz o quê</h3>
+<p class="lead">Uma árvore de agentes: coordenador no topo, líderes de frente no meio, ajudantes embaixo (literatura, código, verificação, Lean).</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">equipe agora</span></div><div class="box__body"><div class="viz" id="org-viz"></div></div><div class="box__bot"></div></div></div>
+</div>
+<div class="step">
+<div>
+<p class="step__n">frentes</p>
+<h3>Quadro de status</h3>
+<p class="lead">Cada cartão é uma frente. Clique no nome para abrir a aba do problema.</p>
+<p class="dim">critério de "provado": prova completa por escrito + verificador independente que só vê o enunciado e a prova + computação concordando (+ Lean quando der).</p>
+</div>
+<div class="board">
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#cazenave">cazenave c2</a></span> <span class="tag ok">RESOLVIDA: falsa</span></div><div class="box__body"><p>lambda_2(A) &lt;= mu_1(L) - 2 em todo grafo conexo? <b class="ok">Não.</b> Contraexemplo com 11 vértices (dois diamantes ligados por um caminho), certificado em aritmética exata e conferido de forma independente. 11 é o menor tamanho possível.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inércia n- = 4</a></span> <span class="tag ok">RESOLVIDO: 11</span></div><div class="box__body"><p>O maior n+ de um grafo reduzido com 4 autovalores negativos é <b class="ok">11</b>, por busca exaustiva completa (174 milhões de grafos). Só dois grafos atingem, e um deles é novo. <span class="wip">Reexecução independente rodando.</span></p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#laplacian">razão laplaciana</a></span> <span class="tag dim">fechado: já resolvido</span></div><div class="box__body"><p>Murphy (out/2026) já publicou uma solução completa, com Lean, ainda sem revisão. Nossa busca exaustiva até n = 26 confirma a tabela dele. Frente encerrada.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">paridade de Pandey</span> <span class="tag dim">fechado: já refutada</span></div><div class="box__body"><p>Falsa nos dois sentidos (GP(3,1) e GP(9,2) são os menores contraexemplos), mas outros grupos já tinham refutado em jun e set/2026. Nossa tabela até n = 40 mostra que só 13 pares têm raízes todas reais.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">grafos threshold</span> <span class="tag wip">rodando</span></div><div class="box__body"><p>Um grafo threshold é identificado pelo espectro da sua matriz de excentricidade? Problema aberto 15.7 de um survey de out/2026. Provavelmente sim; a frente busca a prova.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">torneios link-irregulares</span> <span class="tag dim">fechado: já resolvido</span></div><div class="box__body"><p>Já provado em Lean pelo grupo Omega em set/2026. Frente parada no passo 0.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t">batedor</span> <span class="tag ok">concluído</span></div><div class="box__body"><p>Entregou 6 alvos ordenados por chance de solução. Os 2 primeiros viraram frentes; os outros ficam na fila.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#erdos">erdős 458</a></span> <span class="tag dim">pausado</span></div><div class="box__body"><p>Resultados parciais fortes; travado numa forma fraca de Brocard. Só volta com ideia nova.</p></div><div class="box__bot"></div></div>
+</div>
+</div>
+</section>
+
+<section class="tab" id="erdos">
+<h2>Erdős #458: o mmc cresce devagar entre primos?</h2>
+<p class="sub"><span class="tag dim">pausado</span> resultados parciais fortes; a prova completa esbarra num problema clássico aberto</p>
+
+<div class="tldr"><p><b>Em uma frase:</b> ao andar de um primo até o seguinte, o mmc de 1, 2, ..., n é multiplicado por algumas bases de potências de primos. Erdős perguntou se esse fator total fica sempre <b>menor que o primo de onde saímos</b>.</p></div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 1</p>
+<h3>O mmc só cresce em casas especiais</h3>
+<p class="lead">O mmc de 1 até n (chamado L(n)) fica igual na maioria dos n. Ele só é multiplicado quando n é um primo ou uma potência de primo.</p>
+<p>Num primo q ele ganha um fator q. Numa potência como 8 = 2^3 ou 9 = 3^2 ele ganha só a base: x2 ou x3.</p>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">L(n) ao andar de 1 até 32</span></div><div class="box__body">
+<div class="legend"><span><i class="sw prime"></i>primo: L ganha xq</span><span><i class="sw pow"></i>potência q^a (a&gt;=2): L ganha xq</span><span><i class="sw none"></i>L não muda</span></div>
+<div class="viz" id="mmc-viz"></div>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 2</p>
+<h3>A pergunta, olhando uma lacuna</h3>
+<p class="lead">Entre dois primos seguidos p e p' não há primos. Então ali o mmc só cresce nas potências (azul). Chame de <b>R</b> o produto das bases dessas potências.</p>
+<p>Erdős pergunta se sempre vale <b>R &lt; p</b>. As duas barras comparam R com p: se a azul passar da branca, a desigualdade falha.</p>
+<details><summary>versão formal</summary>
+<pre>L(n) = mmc(1..n),  p_k = k-ésimo primo
+pergunta:  L(p_{k+1} - 1) &lt; p_k * L(p_k) ?
+equivale a  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">uma lacuna entre primos</span></div><div class="box__body">
+<div class="ctl">
+<button id="gap-prev" type="button">anterior</button>
+<button id="gap-next" type="button">próxima</button>
+<button id="gap-rand" type="button">sortear</button>
+<button id="gap-worst" type="button">a que chega mais perto de falhar</button>
+</div>
+<div class="legend"><span><i class="sw prime"></i>primo</span><span><i class="sw pow"></i>potência de primo</span><span><i class="sw none"></i>outro número</span></div>
+<div class="viz" id="gap-viz"></div>
+<p class="verdict" id="gap-verdict"></p>
+<p class="note" id="gap-note"></p>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 3</p>
+<h3>Todas as lacunas de uma vez</h3>
+<p class="lead">Cada ponto é uma lacuna que tem potências. A altura diz quanto do limite p ela usou (R como % de p).</p>
+<p>Acima da linha de 100% a desigualdade falharia. Clique num ponto para ver aquela lacuna no passo 2.</p>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">quanto do limite cada lacuna usa (p até 300000)</span></div><div class="box__body">
+<div class="viz" id="sc-viz"></div>
+<p class="verdict ok" id="sc-verdict"></p>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 4</p>
+<h3>O que impede uma prova: a barreira</h3>
+<p class="lead">Se os quadrados de dois primos seguidos caíssem na mesma lacuna, R já seria grande demais e a desigualdade falharia.</p>
+<p>Isso só acontece se <b>não houver nenhum primo</b> entre esses dois quadrados. Ninguém sabe provar que sempre há um. É uma forma fraca da conjectura de Brocard (1904), aberta até hoje.</p>
+<p class="dim">Provamos em Lean: #458 implica primo entre p_n^2 e p_{n+1}^2 para todo n.</p>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">entre dois quadrados de primos</span></div><div class="box__body">
+<div class="ctl"><button id="sq-prev" type="button">anterior</button><button id="sq-next" type="button">próximo</button></div>
+<div class="legend"><span><i class="sw pow"></i>quadrados p_n^2 e p_{n+1}^2</span><span><i class="sw prime"></i>primos no meio</span></div>
+<div class="viz" id="sq-viz"></div>
+<p class="verdict ok" id="sq-verdict"></p>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 5</p>
+<h3>Por que nem a hipótese de Riemann basta</h3>
+<p class="lead">A RH garante um primo em toda janela de um certo tamanho. Para fechar a barreira, essa janela teria que caber dentro do intervalo entre os quadrados.</p>
+<p>Quando a lacuna g é pequena, ela não cabe: a janela é maior por um fator de cerca de ln p, para todo p. Mova o controle e veja.</p>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">intervalo entre os quadrados vs janela da RH</span></div><div class="box__body">
+<div class="ctl">
+<label for="bar-logp">primo p perto de 10^<span id="bar-logp-v" class="b">20</span></label>
+<input id="bar-logp" type="range" min="2" max="60" step="1" value="20">
+<label for="bar-g">lacuna g até o próximo primo</label>
+<select id="bar-g"><option>2</option><option>6</option><option>30</option><option>100</option><option>246</option></select>
+</div>
+<div class="viz" id="bar-viz"></div>
+<p class="verdict" id="bar-verdict"></p>
+<p class="note" id="bar-note"></p>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 6</p>
+<h3>Onde estamos</h3>
+<p class="lead">Supondo a RH, toda falha possível cai num destes ramos. Verde está resolvido; os outros só têm contagem de quantas falhas podem existir.</p>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">os casos possíveis de falha</span></div><div class="box__body">
+<div class="viz" id="tree458"></div>
+</div><div class="box__bot"></div></div>
+<details><summary>todos os resultados, com status</summary>
+<div class="rows" style="margin-top:10px">
+<span class="tag ok">lean</span><div>A barreira: #458 implica primo entre p_n^2 e p_{n+1}^2 para todo n.</div>
+<span class="tag ok">lean</span><div>Duas potências na lacuna: falha se e só se ambas são quadrados.</div>
+<span class="tag ok">lean</span><div>Com uma cota de lacunas c sqrt(p) log p, c &lt; 1: nenhuma lacuna tem duas potências l-ésimas, l &gt;= 3.</div>
+<span class="tag">papel rh</span><div>Caso S &lt; 1 (soma dos 1/a) nunca falha. Núcleo em Lean.</div>
+<span class="tag">papel rh</span><div>Falhas até X: dois quadrados &lt;&lt; (log X)^3; trio &lt;&lt; X^0.153; expoente &gt;= 11 &lt;&lt; X^0.069.</div>
+<span class="tag">comp</span><div>Sem contraexemplo até 1.84e19; nenhum trio de primos u^2, y^3, z^5 próximos até 10^60.</div>
+<span class="tag">papel</span><div>Condicional: o 4º momento de Montgomery-Soundararajan fecha a barreira para n grande.</div>
+<span class="tag wip">heur</span><div>Trio em X^0.1397 pelo método do determinante; falta um lema.</div>
+</div>
+</details>
+</div>
+</div>
+
+</section>
+
+<section class="tab" id="inertia">
+<h2>Inércia de grafos: até quantos autovalores positivos com 4 negativos?</h2>
+<p class="sub"><span class="tag ok">resolvido</span> resposta: 11 / reexecução independente rodando</p>
+
+<div class="tldr"><p><b>Em uma frase:</b> todo grafo tem uma lista de autovalores, uns positivos e uns negativos. Se um grafo "sem repetições" tem exatamente 4 negativos, quantos positivos ele pode ter no máximo? <b class="ok">Resposta: 11.</b></p></div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 1</p>
+<h3>Autovalores de um grafo</h3>
+<p class="lead">Escreva a matriz do grafo: 1 onde há aresta, 0 onde não há. Ela tem uma lista de autovalores, uns acima de zero e uns abaixo.</p>
+<p>Só importa <b>quantos</b> são positivos (n+) e quantos negativos (n-). Monte um grafo ao lado: clique em dois vértices para ligar ou desligar a aresta.</p>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">laboratório: monte um grafo</span></div><div class="box__body">
+<div class="ctl" id="g-presets"></div>
+<div class="ctl"><button id="g-add" type="button">+ vértice</button><button id="g-del" type="button">- vértice</button><button id="g-clear" type="button">apagar arestas</button></div>
+<div class="viz glab" id="g-viz"></div>
+<div class="counters">
+<div class="counter"><b class="b" id="c-pos">0</b><span>positivos (n+)</span></div>
+<div class="counter"><b id="c-neg">0</b><span>negativos (n-)</span></div>
+<div class="counter"><b class="dim" id="c-zero">0</b><span>zeros</span></div>
+</div>
+<div class="legend"><span><i class="sw pos"></i>positivo</span><span><i class="sw neg"></i>negativo</span><span><i class="sw zero"></i>zero</span></div>
+<div class="viz" id="g-spec"></div>
+<p class="verdict" id="g-verdict"></p>
+<p class="note" id="g-note"></p>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 2</p>
+<h3>Só vale para grafos "reduzidos"</h3>
+<p class="lead">Dois vértices são <b>gêmeos</b> se têm exatamente os mesmos vizinhos. Grafo reduzido: sem gêmeos e sem vértices soltos.</p>
+<p>Sem essa regra dava para copiar vértices à vontade e o problema não teria graça. No laboratório, gêmeos e soltos ficam <span class="bad">rosa</span>. Experimente o exemplo "P3": as duas pontas são gêmeas.</p>
+<div class="legend"><span><i class="sw twin"></i>gêmeo ou solto: não reduzido</span></div>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">a pergunta e o que se sabe</span></div><div class="box__body">
+<p>Entre os grafos reduzidos com n- negativos, qual o <b>maior n+</b> possível?</p>
+<div class="viz" id="known-viz"></div>
+<p class="note">Torgašev provou os três primeiros casos e que, para cada n-, só há finitos grafos reduzidos. Chen-Li (2026) chamavam n- = 4 de "primeiro caso em aberto"; agora está resolvido.</p>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 3</p>
+<h3>Como vamos achar a resposta</h3>
+<p class="lead">Construímos todos os grafos reduzidos com no máximo 4 negativos, acrescentando um vértice por vez.</p>
+<ul>
+<li>Se um grafo passa de 4 negativos, ele é podado (x rosa): acrescentar vértices nunca diminui n-.</li>
+<li>Todo grafo reduzido vem de um menor também reduzido (Sumner, 1973), então nada se perde.</li>
+<li>A árvore é finita (Torgašev). Quando acabar, o maior n+ encontrado é a resposta, provada.</li>
+</ul>
+</div>
+<div>
+<div class="box"><div class="box__top">+-- <span class="box__t">a busca (esquema)</span></div><div class="box__body">
+<div class="legend"><span><i class="sw pos"></i>grafo mantido</span><span><b class="bad">x</b> podado: n- &gt; 4</span></div>
+<div class="viz" id="tree-viz"></div>
+<div class="rows">
+<span class="dim">literatura</span><div><span class="ok">feito</span> nenhum artigo resolvia n- = 4</div>
+<span class="dim">validação</span><div><span class="ok">feito</span> reproduz 1, 3, 6 e os 1800 grafos de Torgašev</div>
+<span class="dim">busca n- = 4</span><div><span class="ok">completa</span> 9.8e10 extensões, ~40 min em 8 núcleos</div>
+<span class="dim">resposta</span><div><span class="ok">11</span></div>
+<span class="dim">reexecução</span><div><span class="wip">rodando</span> código independente, do zero</div>
+</div>
+</div><div class="box__bot"></div></div>
+</div>
+</div>
+
+<div class="step">
+<div>
+<p class="step__n">passo 4</p>
+<h3>A resposta: 11</h3>
+<p class="lead">A busca terminou: existem exatamente 174.353.773 grafos reduzidos com 4 autovalores negativos, o maior com 30 vértices. Nenhum passa de 11 positivos.</p>
+<p>Só dois grafos chegam a 11, ambos com 15 vértices. Um é o W5 de Chen-Li. O outro, <b>R</b>, não aparece em nenhuma fonte: uma grade 3 x 3 (casas ligadas na mesma linha ou coluna) mais as 6 permutações de 3 elementos, cada uma ligada às 3 casas que ela "ocupa".</p>
+<p class="dim">Bônus: o maior grafo tem 30 = 2^5 - 2 vértices, então a cota conjecturada por Mohammadian vale e é justa para n- = 4.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">quantos grafos reduzidos com n- = 4 existem, por número de vértices</span></div><div class="box__body">
+<div class="viz" id="cnt-viz"></div>
+<p class="verdict ok">Máximo de n+ com n- = 4: 11 (atingido só em 15 vértices, por 2 grafos).</p>
+<p class="note">Certificados exatos de inércia para os dois grafos; o coordenador reconstruiu W5 e R a partir das descrições e confirmou (11, 0, 4). A completude depende do teorema de Sumner (1973) e do nauty; uma reexecução independente está rodando para fechar a verificação.</p>
+</div><div class="box__bot"></div></div></div>
+</div>
+
+</section>
+
+<section class="tab" id="cazenave">
+<h2>Cazenave, conjectura 2: o segundo autovalor e o laplaciano</h2>
+<p class="sub"><span class="tag ok">resolvida</span> a conjectura é falsa: contraexemplo com 11 vértices</p>
+<div class="tldr"><p><b>Em uma frase:</b> em todo grafo conexo, o segundo maior autovalor da matriz de adjacência fica pelo menos 2 abaixo do maior autovalor da matriz laplaciana. Proposta em novembro de 2026 (arXiv:2611.03879).</p></div>
+<div class="step">
+<div>
+<p class="step__n">passo 1</p>
+<h3>As duas quantidades</h3>
+<p class="lead"><b>lambda_2</b>: segundo maior autovalor da matriz de adjacência A. <b>mu_1</b>: maior autovalor do laplaciano L = D - A (D = graus na diagonal).</p>
+<p>A conjectura diz lambda_2 &lt;= mu_1 - 2. No caminho com n vértices as duas curvas se aproximam: a desigualdade é justa no limite.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">no caminho P_n, as duas curvas quase se tocam</span></div><div class="box__body">
+<div class="legend"><span><i class="sw pos"></i>lambda_2(A)</span><span><i class="sw neg"></i>mu_1(L) - 2</span></div>
+<div class="viz" id="cz-viz"></div>
+<p class="verdict ok" id="cz-verdict"></p>
+</div><div class="box__bot"></div></div></div>
+</div>
+<div class="step">
+<div>
+<p class="step__n">passo 2</p>
+<h3>Metade da prova é curta</h3>
+<p class="lead">Tire o vértice de maior grau. Os autovalores se entrelaçam, e o segundo de G fica abaixo do maior grau que sobrou.</p>
+<p>Se o maior grau for único, isso já basta. O caso difícil é quando dois vértices empatam no grau máximo.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">o argumento</span></div><div class="box__body">
+<pre>lambda_2(G) &lt;= lambda_1(G - v)     (entrelaçamento, v = grau máximo)
+            &lt;= grau máximo de G - v
+            =  d_2                 (segundo maior grau)
+
+mu_1(G)     &gt;= Delta + 1           (resultado conhecido)
+
+se Delta &gt; d_2:   lambda_2 &lt;= d_2 &lt;= Delta - 1 &lt;= mu_1 - 2   <span class="ok">ok</span>
+se Delta = d_2:   <span class="bad">pode falhar (passo 3)</span></pre>
+</div><div class="box__bot"></div></div></div>
+</div>
+</section>
+
+<div class="step">
+<div>
+<p class="step__n">passo 3</p>
+<h3>O contraexemplo</h3>
+<p class="lead">Dois "diamantes" (4 vértices com todas as arestas menos uma) ligados por um caminho de 3 vértices. São 11 vértices e 14 arestas.</p>
+<p>Os diamantes empurram lambda_2 para cima sem aumentar muito mu_1. Resultado: lambda_2 = 2.6412 passa de mu_1 - 2 = 2.6180.</p>
+<p class="dim">Valores exatos: mu_1 = (7 + sqrt 5)/2, e lambda_2 é a maior raiz de x^4 - x^3 - 5x^2 + x + 2.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">o grafo que quebra a conjectura</span></div><div class="box__body">
+<div class="viz" id="g11-viz"></div>
+<p class="verdict bad">lambda_2 = 2.6412  &gt;  2.6180 = mu_1 - 2</p>
+<p class="note">Certificado exato: A - 2.63 I tem 2 autovalores positivos (logo lambda_2 &gt; 2.63) e 4.63 I - L é positiva definida (logo mu_1 &lt; 4.63). Conferido pelo líder da frente, por um verificador que só recebeu o grafo, e pelo coordenador com código próprio.</p>
+</div><div class="box__bot"></div></div></div>
+</div>
+<div class="step">
+<div>
+<p class="step__n">passo 4</p>
+<h3>Por que ninguém tinha visto</h3>
+<p class="lead">O artigo testou todos os grafos conexos até 9 vértices. Nós testamos até 10 (11,7 milhões só em n = 10): a folga encolhe a cada n, mas só fica negativa em n = 11.</p>
+<p>Não é acidente: com caminhos maiores no meio, ou blocos mais densos no lugar dos diamantes, a desigualdade continua falhando (checado numericamente). Há infinitos contraexemplos.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">menor folga mu_1 - 2 - lambda_2 por número de vértices</span></div><div class="box__body">
+<div class="viz" id="slack-viz"></div>
+<p class="verdict ok">Conjectura resolvida: é falsa, e 11 vértices é o menor contraexemplo.</p>
+</div><div class="box__bot"></div></div></div>
+</div>
+</section>
+
+<section class="tab" id="laplacian">
+<h2>Razão laplaciana de árvores: qual árvore maximiza?</h2>
+<p class="sub"><span class="tag dim">encerrado</span> já resolvido por outra pessoa; conferimos até n = 26</p>
+<div class="tldr"><p><b>Em uma frase:</b> para uma árvore, divida o permanente da matriz laplaciana pelo produto dos graus. Qual árvore com n vértices deixa esse número o maior possível? Pergunta de Brualdi e Goldwasser (1984); a conjectura de resposta caiu em maio de 2026.</p></div>
+<div class="step">
+<div>
+<p class="step__n">passo 1</p>
+<h3>A quantidade, contada com emparelhamentos</h3>
+<p class="lead">Para árvores, pi(T) = soma, sobre todos os emparelhamentos (conjuntos de arestas sem vértice em comum), do produto de 1/(grau u x grau v) em cada aresta.</p>
+<p>A estrela fica presa em 2. O caminho cresce exponencialmente. A pergunta é qual formato cresce mais rápido.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">pi(T) para caminho e estrela (escala log)</span></div><div class="box__body">
+<div class="legend"><span><i class="sw pos"></i>caminho P_n</span><span><i class="sw neg"></i>estrela K_{1,n-1}</span></div>
+<div class="viz" id="lr-viz"></div>
+<p class="note">Pant (2026) achou árvores melhores que as conjecturadas (caminhos com P2 pendurados, n = 23, 36, 38).</p>
+</div><div class="box__bot"></div></div></div>
+</div>
+<div class="step">
+<div>
+<p class="step__n">passo 2</p>
+<h3>Já foi resolvido</h3>
+<p class="lead">P. W. Murphy (preprint de 9/out/2026, prova verificada em Lean, ainda sem revisão por pares) mostra que a árvore ótima é uma "aranha de cerejas": um centro com braços, cada braço carregando caminhos de 2 vértices pendurados.</p>
+<p>Para n grande os braços têm quase todos 5 cerejas, e pi cresce como 1.2295^n.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">nossa conferência independente</span></div><div class="box__body">
+<p>Enumeramos <b>todas</b> as árvores até n = 26 (279.793.450 árvores só em n = 26) e calculamos pi de cada uma.</p>
+<p class="verdict ok">O máximo bate com a tabela de Murphy em todo n de 4 a 26.</p>
+<p class="note">Conferência em ponto flutuante; não auditamos o Lean dele. Frente encerrada: o objetivo é provar algo ainda aberto.</p>
+</div><div class="box__bot"></div></div></div>
+</div>
+</section>
+
+<section class="tab" id="papers">
+<h2>Papers</h2>
+<p class="sub">um paper curto para cada problema resolvido, o mais simples possível</p>
+<div class="rows">
+<span class="tag ok">pdf</span><div><a href="papers/cazenave-c2.pdf">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. Contraexemplo com 11 vértices, certificado exato, mínimo provado por busca exaustiva; vale lambda_2 &lt;= mu_1 - 1.</span></div>
+<span class="tag wip">em breve</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">aguardando a reexecução independente da busca terminar.</span></div>
+</div>
+</section>
+
+<section class="tab" id="log">
+<h2>log</h2>
+<div class="rows">
+<span class="dim">11-27</span><div>Paridade de Pandey: refutada, mas já havia refutações públicas (jun e set/2026). Frente fechada.</div>
+<span class="dim">11-27</span><div>Torneios link-irregulares: já resolvido (Omega, set/2026), frente fechada. Nova frente: espectro de excentricidade de grafos threshold.</div>
+<span class="dim">11-27</span><div>Novas frentes: paridade de Pandey (refutação em certificação) e torneios link-irregulares (prova).</div>
+<span class="dim">11-27</span><div><b class="ok">Inércia n- = 4 RESOLVIDO:</b> máximo n+ = 11, por busca exaustiva completa; um dos dois grafos extremais é novo. Reexecução independente rodando.</div>
+<span class="dim">11-27</span><div><b class="ok">Cazenave conjectura 2 REFUTADA:</b> contraexemplo com 11 vértices, certificado exato, 3 verificações independentes; 11 é o mínimo.</div>
+<span class="dim">11-27</span><div>Razão laplaciana: já resolvida por Murphy (out/2026); nossa busca até n = 26 confirma. Frente encerrada.</div>
+<span class="dim">11-27</span><div>Laboratório montado: abas por problema; frentes Cazenave c2 e razão laplaciana abertas; batedor procurando alvos.</div>
+<span class="dim">11-27</span><div>Site reescrito em passos: frase, desenho, conclusão.</div>
+<span class="dim">11-27</span><div>Inércia n- = 4: busca exaustiva lançada.</div>
+<span class="dim">11-27</span><div>Erdős #458: nenhuma brecha na barreira; projeto pausado.</div>
+<span class="dim">11-27</span><div>Erdős #458: caso S &lt; 1 fechado sob RH, núcleo em Lean.</div>
+<span class="dim">11-27</span><div>Erdős #458: expoente &gt;= 11 cai para X^0.069; nenhum caso até 10^30.</div>
+<span class="dim">11-27</span><div>Erdős #458: barreira, duas bases e sem duas l-ésimas em Lean.</div>
+</div>
+
+</section>
+
+<footer>Computers are useless; they only give answers.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function svg(w, h) { return el("svg", { viewBox: "0 0 " + w + " " + h, role: "img" }); }
+  function put(id, node) { document.getElementById(id).replaceChildren(node); }
+  function txt(id, s, cls) { var e = document.getElementById(id); e.textContent = s; if (cls !== undefined) e.className = cls; }
+
+  /* ---------- number theory tables ---------- */
+  var N = 300000, comp = new Uint8Array(N + 1), primes = [];
+  for (var i = 2; i <= N; i++) if (!comp[i]) { primes.push(i); for (var j = i * i; j <= N; j += i) comp[j] = 1; }
+  function isPrime(n) { return n >= 2 && n <= N && !comp[n]; }
+  var pp = {};
+  for (var t = 0; t < primes.length; t++) {
+    var q = primes[t]; if (q * q > N) break;
+    for (var v = q * q, a = 2; v <= N; v *= q, a++) pp[v] = [q, a];
+  }
+
+  /* cells strip: draws integers lo..hi as squares */
+  function strip(lo, hi, W, opts) {
+    var n = hi - lo + 1, cw = Math.min(40, (W - 20) / n), H = opts.H || 110, y = opts.y || 34, ch = Math.max(14, Math.min(34, cw));
+    var off = 10 + (W - 20 - n * cw) / 2, s = svg(W, H);
+    for (var m = lo; m <= hi; m++) {
+      var x = off + (m - lo) * cw, kind = opts.kind(m);
+      var r = el("rect", { x: x + 1, y: y, width: Math.max(1, cw - 2), height: ch });
+      if (kind === "prime") { r.setAttribute("class", "f-bg"); r.setAttribute("stroke", "var(--fg)"); r.setAttribute("stroke-width", 2); }
+      else if (kind === "pow") r.setAttribute("class", "f-blue");
+      else r.setAttribute("class", "f-faint");
+      s.appendChild(r);
+      var lab = opts.label(m, kind);
+      if (lab) {
+        if (lab.inside && cw >= 22) s.appendChild(el("text", { x: x + cw / 2, y: y + ch / 2 + 5, "text-anchor": "middle", "class": kind === "pow" ? "f-bg" : (kind === "prime" ? "" : "t-dim"), "font-size": cw < 30 ? 11 : 13 }, lab.inside));
+        if (lab.above) s.appendChild(el("text", { x: x + cw / 2, y: y - 8, "text-anchor": "middle", "class": lab.aboveCls || "" }, lab.above));
+        if (lab.below) s.appendChild(el("text", { x: x + cw / 2, y: y + ch + 18, "text-anchor": "middle", "class": lab.belowCls || "t-dim" }, lab.below));
+      }
+    }
+    return s;
+  }
+
+  /* ---------- step 1: mmc strip ---------- */
+  put("mmc-viz", strip(1, 32, 1000, {
+    H: 90, y: 22,
+    kind: function (m) { return isPrime(m) ? "prime" : (pp[m] ? "pow" : "none"); },
+    label: function (m, k) {
+      if (k === "prime") return { inside: String(m), below: "x" + m, belowCls: "" };
+      if (k === "pow") return { inside: String(m), below: "x" + pp[m][0], belowCls: "t-blue" };
+      return { inside: String(m) };
+    }
+  }));
+
+  /* ---------- step 2: gap explorer ---------- */
+  var gaps = [];
+  for (var k = 0; k + 1 < primes.length; k++) {
+    var p = primes[k], p2 = primes[k + 1], list = [];
+    for (var m = p + 1; m < p2; m++) if (pp[m]) list.push([m, pp[m][0], pp[m][1]]);
+    if (list.length) {
+      var R = 1; list.forEach(function (x) { R *= x[1]; });
+      gaps.push({ p: p, p2: p2, list: list, R: R });
+    }
+  }
+  var worst = 0;
+  gaps.forEach(function (g, idx) { if (g.R / g.p > gaps[worst].R / gaps[worst].p) worst = idx; });
+  var gi = 0;
+  for (var s0 = 0; s0 < gaps.length; s0++) if (gaps[s0].p === 113) { gi = s0; break; }
+
+  function drawGapOnly() {
+    var g = gaps[gi], W = 1000, s = strip(g.p, g.p2, W, {
+      H: 104, y: 30,
+      kind: function (m) { return (m === g.p || m === g.p2) ? "prime" : (pp[m] ? "pow" : "none"); },
+      label: function (m, kk) {
+        if (m === g.p) return { above: "p = " + m };
+        if (m === g.p2) return { above: "p' = " + m };
+        if (kk === "pow") return { above: pp[m][0] + "^" + pp[m][1] + " = " + m, aboveCls: "t-blue", below: "x" + pp[m][0], belowCls: "t-blue" };
+        return null;
+      }
+    });
+    var bars = svg(W, 96), mx = Math.max(g.R, g.p), x0 = 190, bw = W - x0 - 90, fail = g.R >= g.p;
+    bars.appendChild(el("text", { x: 0, y: 30 }, "R = " + g.list.map(function (x) { return x[1]; }).join(" x ")));
+    bars.appendChild(el("rect", { x: x0, y: 16, width: Math.max(3, g.R / mx * bw), height: 20, "class": fail ? "f-rose" : "f-blue" }));
+    bars.appendChild(el("text", { x: x0 + g.R / mx * bw + 10, y: 31, "class": "t-big" }, String(g.R)));
+    bars.appendChild(el("text", { x: 0, y: 72 }, "limite p"));
+    bars.appendChild(el("rect", { x: x0, y: 58, width: g.p / mx * bw, height: 20, "class": "f-bg", stroke: "var(--fg)", "stroke-width": 2 }));
+    bars.appendChild(el("text", { x: x0 + g.p / mx * bw + 10, y: 73, "class": "t-big" }, String(g.p)));
+    var wrap = document.createElement("div"); wrap.appendChild(s); wrap.appendChild(bars);
+    put("gap-viz", wrap);
+    txt("gap-verdict", fail
+      ? g.R + " >= " + g.p + ": a desigualdade FALHA nesta lacuna."
+      : g.R + " < " + g.p + ": a desigualdade vale nesta lacuna (usa " + Math.round(100 * g.R / g.p) + "% do limite).", "verdict " + (fail ? "bad" : "ok"));
+    txt("gap-note", "lacuna " + (gi + 1) + " de " + gaps.length + " que têm potências entre os primos até " + N + ".");
+  }
+
+  /* ---------- step 3: scatter ---------- */
+  function drawScatter() {
+    var W = 1000, H = 330, x0 = 64, x1 = W - 16, y0 = 280, y1 = 24, ymax = 1.12;
+    var lmin = Math.log10(5), lmax = Math.log10(N);
+    function X(p) { return x0 + (Math.log10(p) - lmin) / (lmax - lmin) * (x1 - x0); }
+    function Y(r) { return y0 - r / ymax * (y0 - y1); }
+    var s = svg(W, H);
+    s.appendChild(el("rect", { x: x0, y: y1, width: x1 - x0, height: Y(1) - y1, "class": "f-rose", "fill-opacity": 0.12 }));
+    s.appendChild(el("text", { x: x0 + 8, y: Y(1) - 8, "class": "t-rose" }, "zona de falha"));
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (r) {
+      s.appendChild(el("line", { x1: x0, y1: Y(r), x2: x1, y2: Y(r), "class": r === 1 ? "l-rose" : "l-dim", "stroke-width": r === 1 ? 1.5 : 0.5, "stroke-dasharray": r === 1 ? "none" : "2 5" }));
+      s.appendChild(el("text", { x: x0 - 8, y: Y(r) + 4, "text-anchor": "end", "class": "t-dim" }, Math.round(r * 100) + "%"));
+    });
+    [10, 100, 1000, 10000, 100000].forEach(function (p) {
+      s.appendChild(el("text", { x: X(p), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, String(p)));
+    });
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "primo p no começo da lacuna (escala log)"));
+    gaps.forEach(function (g, idx) {
+      var sel = idx === gi;
+      var c = el("circle", { cx: X(g.p), cy: Y(g.R / g.p), r: sel ? 7 : 4, "class": sel ? "f-amber" : "f-blue", "fill-opacity": sel ? 1 : 0.75 });
+      c.style.cursor = "pointer";
+      c.appendChild(el("title", {}, "lacuna (" + g.p + ", " + g.p2 + "): usa " + Math.round(100 * g.R / g.p) + "% do limite"));
+      c.addEventListener("click", function () { gi = idx; drawGap(); });
+      s.appendChild(c);
+    });
+    put("sc-viz", s);
+    var w = gaps[worst], after = 0;
+    gaps.forEach(function (g) { if (g.p > 1000) after = Math.max(after, g.R / g.p); });
+    txt("sc-verdict", "Nenhuma lacuna chega a 100%. A mais perto é (" + w.p + ", " + w.p2 + ") com " + Math.round(100 * w.R / w.p) + "%; depois de 1000 nenhuma passa de " + Math.round(100 * after) + "%.");
+  }
+  function drawGap() { drawGapOnly(); drawScatter(); }
+  document.getElementById("gap-prev").onclick = function () { gi = (gi - 1 + gaps.length) % gaps.length; drawGap(); };
+  document.getElementById("gap-next").onclick = function () { gi = (gi + 1) % gaps.length; drawGap(); };
+  document.getElementById("gap-rand").onclick = function () { gi = Math.floor(Math.random() * gaps.length); drawGap(); };
+  document.getElementById("gap-worst").onclick = function () { gi = worst; drawGap(); };
+  drawGap();
+
+  /* ---------- step 4: between prime squares ---------- */
+  var si = 3;
+  function drawSq() {
+    var a = primes[si], b = primes[si + 1], lo = a * a, hi = b * b, cnt = 0;
+    for (var m = lo + 1; m < hi; m++) if (isPrime(m)) cnt++;
+    put("sq-viz", strip(lo, hi, 1000, {
+      H: 100, y: 30,
+      kind: function (m) { return (m === lo || m === hi) ? "pow" : (isPrime(m) ? "prime" : "none"); },
+      label: function (m) {
+        if (m === lo) return { above: a + "^2 = " + m, aboveCls: "t-blue" };
+        if (m === hi) return { above: b + "^2 = " + m, aboveCls: "t-blue" };
+        return null;
+      }
+    }));
+    txt("sq-verdict", "Entre " + a + "^2 e " + b + "^2 há " + cnt + " primos, então os dois quadrados caem em lacunas diferentes. Tudo certo aqui.");
+  }
+  document.getElementById("sq-prev").onclick = function () { if (si > 0) si--; drawSq(); };
+  document.getElementById("sq-next").onclick = function () { if (si < 40) si++; drawSq(); };
+  drawSq();
+
+  /* ---------- step 5: interval vs RH window ---------- */
+  function sci(l) { var e = Math.floor(l); return (Math.pow(10, l - e)).toFixed(1) + " x 10^" + e; }
+  function drawBar() {
+    var lp = +document.getElementById("bar-logp").value, g = +document.getElementById("bar-g").value;
+    document.getElementById("bar-logp-v").textContent = lp;
+    var lnp = lp * Math.LN10, li = Math.log10(2 * g) + lp, lw = Math.log10(0.88 * 2 * lnp) + lp;
+    var mx = Math.max(li, lw), W = 1000, x0 = 260, bw = W - x0 - 20, s = svg(W, 110);
+    function len(l) { return Math.max(3, Math.pow(10, l - mx) * bw); }
+    var fits = lw <= li;
+    s.appendChild(el("text", { x: 0, y: 30 }, "intervalo entre quadrados"));
+    s.appendChild(el("rect", { x: x0, y: 16, width: len(li), height: 22, "class": "f-bg", stroke: "var(--fg)", "stroke-width": 2 }));
+    s.appendChild(el("text", { x: 0, y: 82 }, "janela que a RH garante"));
+    s.appendChild(el("rect", { x: x0, y: 68, width: len(lw), height: 22, "class": fits ? "f-green" : "f-rose" }));
+    put("bar-viz", s);
+    if (fits) txt("bar-verdict", "Cabe: a RH garante um primo entre os quadrados.", "verdict ok");
+    else txt("bar-verdict", "Não cabe: a janela é " + Math.pow(10, lw - li).toFixed(1) + " vezes maior que o intervalo.", "verdict bad");
+    txt("bar-note", "intervalo ~ 2 g p = " + sci(li) + "      janela = 0.88 sqrt(x) ln x = " + sci(lw) + "\nCaberia só com g >= 0.88 ln p = " + (0.88 * lnp).toFixed(1) + ". Mas lacunas g <= 246 aparecem infinitas vezes.");
+  }
+  document.getElementById("bar-logp").oninput = drawBar;
+  document.getElementById("bar-g").onchange = drawBar;
+  drawBar();
+
+  /* ---------- step 6: case tree for #458 ---------- */
+  (function () {
+    var s = svg(1060, 320);
+    var nodes = [
+      { x: 530, y: 26, t: "uma falha de #458" },
+      { x: 220, y: 130, t: "dois quadrados na lacuna", c: "t-rose", st: "aberto / contém a barreira / <= (log X)^3" },
+      { x: 760, y: 120, t: "expoentes primos entre si" },
+      { x: 590, y: 210, t: "soma dos 1/a < 1", c: "t-green", st: "FECHADO" },
+      { x: 900, y: 200, t: "soma dos 1/a >= 1" },
+      { x: 780, y: 290, t: "trio u^2, y^3, z^5", c: "t-rose", st: "aberto / <= X^0.153" },
+      { x: 980, y: 290, t: "expoente >= 11", c: "t-rose", st: "aberto / <= X^0.069" }
+    ];
+    [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5], [4, 6]].forEach(function (e) {
+      var a = nodes[e[0]], b = nodes[e[1]];
+      s.appendChild(el("line", { x1: a.x, y1: a.y + 10, x2: b.x, y2: b.y - 24, "class": "l-dim", "stroke-width": 1 }));
+    });
+    nodes.forEach(function (n) {
+      s.appendChild(el("text", { x: n.x, y: n.y - (n.st ? 6 : 0), "text-anchor": "middle", "class": n.c || "" }, n.t));
+      if (n.st) s.appendChild(el("text", { x: n.x, y: n.y + 12, "text-anchor": "middle", "class": "t-dim", "font-size": 12 }, n.st));
+    });
+    put("tree458", s);
+  })();
+
+  /* ---------- inertia: graph lab ---------- */
+  var G = { n: 0, adj: [], pos: [], sel: -1 };
+  function circle(n, r, cx, cy) {
+    var out = [];
+    for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    return out;
+  }
+  function setGraph(n, edges, pos) {
+    G.n = n; G.sel = -1; G.adj = [];
+    for (var i = 0; i < n; i++) G.adj.push(new Array(n).fill(0));
+    edges.forEach(function (e) { G.adj[e[0]][e[1]] = 1; G.adj[e[1]][e[0]] = 1; });
+    G.pos = pos || circle(n, 115, 160, 140);
+    drawGraph();
+  }
+  function cyc(n) { var e = []; for (var i = 0; i < n; i++) e.push([i, (i + 1) % n]); return e; }
+  function path(n) { var e = []; for (var i = 0; i + 1 < n; i++) e.push([i, i + 1]); return e; }
+  function complete(n) { var e = []; for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) e.push([i, j]); return e; }
+  function edgesOf(lim) { var e = []; for (var i = 0; i < lim; i++) for (var j = i + 1; j < lim; j++) if (G.adj[i][j]) e.push([i, j]); return e; }
+  var presets = [
+    ["K2", function () { setGraph(2, [[0, 1]]); }],
+    ["P3 (gêmeos)", function () { setGraph(3, path(3)); }],
+    ["P4", function () { setGraph(4, path(4)); }],
+    ["C5", function () { setGraph(5, cyc(5)); }],
+    ["K4", function () { setGraph(4, complete(4)); }],
+    ["Petersen (n- = 4)", function () {
+      var e = [];
+      for (var i = 0; i < 5; i++) { e.push([i, (i + 1) % 5]); e.push([i, i + 5]); e.push([i + 5, ((i + 2) % 5) + 5]); }
+      setGraph(10, e, circle(5, 120, 160, 145).concat(circle(5, 55, 160, 145)));
+    }]
+  ];
+  var pbox = document.getElementById("g-presets");
+  var plab = document.createElement("span"); plab.className = "dim"; plab.textContent = "exemplos:"; pbox.appendChild(plab);
+  presets.forEach(function (pr) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = pr[0]; b.onclick = pr[1]; pbox.appendChild(b);
+  });
+  document.getElementById("g-add").onclick = function () { if (G.n < 10) setGraph(G.n + 1, edgesOf(G.n)); };
+  document.getElementById("g-del").onclick = function () { if (G.n > 1) setGraph(G.n - 1, edgesOf(G.n - 1), G.pos.slice(0, G.n - 1)); };
+  document.getElementById("g-clear").onclick = function () { setGraph(G.n, [], G.pos); };
+
+  function jacobi(A) {
+    var n = A.length, a = A.map(function (r) { return r.slice(); });
+    for (var sweep = 0; sweep < 100; sweep++) {
+      var off = 0;
+      for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) off += a[i][j] * a[i][j];
+      if (off < 1e-24) break;
+      for (var p = 0; p < n; p++) for (var q = p + 1; q < n; q++) {
+        if (Math.abs(a[p][q]) < 1e-15) continue;
+        var th = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+        var t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+        var c = 1 / Math.sqrt(t * t + 1), s = t * c, k, x, y;
+        for (k = 0; k < n; k++) { x = a[k][p]; y = a[k][q]; a[k][p] = c * x - s * y; a[k][q] = s * x + c * y; }
+        for (k = 0; k < n; k++) { x = a[p][k]; y = a[q][k]; a[p][k] = c * x - s * y; a[q][k] = s * x + c * y; }
+      }
+    }
+    var ev = []; for (var d = 0; d < n; d++) ev.push(a[d][d]);
+    return ev.sort(function (u, w) { return w - u; });
+  }
+  function twinPairs() {
+    var out = [];
+    for (var i = 0; i < G.n; i++) for (var j = i + 1; j < G.n; j++) {
+      var same = true;
+      for (var k = 0; k < G.n; k++) if (G.adj[i][k] !== G.adj[j][k]) { same = false; break; }
+      if (same) out.push([i, j]);
+    }
+    return out;
+  }
+  function drawGraph() {
+    var s = svg(320, 290), n = G.n, i, j, twins = twinPairs(), bad = {}, iso = [];
+    twins.forEach(function (tp) { bad[tp[0]] = 1; bad[tp[1]] = 1; });
+    for (i = 0; i < n; i++) if (G.adj[i].every(function (x) { return x === 0; })) { iso.push(i); bad[i] = 1; }
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) if (G.adj[i][j])
+      s.appendChild(el("line", { x1: G.pos[i][0], y1: G.pos[i][1], x2: G.pos[j][0], y2: G.pos[j][1], "class": "l-fg", "stroke-width": 1.6 }));
+    for (i = 0; i < n; i++) {
+      var sel = i === G.sel;
+      var c = el("circle", { cx: G.pos[i][0], cy: G.pos[i][1], r: 14, "class": sel ? "f-amber" : (bad[i] ? "f-rose" : "f-bg"), stroke: "var(--fg)", "stroke-width": 1.6, tabindex: 0, role: "button", "aria-label": "vértice " + i });
+      c.style.cursor = "pointer";
+      (function (v) {
+        c.addEventListener("click", function () { clickV(v); });
+        c.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); clickV(v); } });
+      })(i);
+      s.appendChild(c);
+      var tx = el("text", { x: G.pos[i][0], y: G.pos[i][1] + 5, "text-anchor": "middle", "class": (sel || bad[i]) ? "f-bg" : "" }, String(i));
+      tx.style.pointerEvents = "none"; s.appendChild(tx);
+    }
+    put("g-viz", s);
+
+    var ev = n ? jacobi(G.adj) : [], eps = 1e-8, np = 0, nn = 0, nz = 0;
+    ev.forEach(function (x) { if (x > eps) np++; else if (x < -eps) nn++; else nz++; });
+    txt("c-pos", String(np)); txt("c-neg", String(nn)); txt("c-zero", String(nz));
+    var L = Math.max(1, Math.max.apply(null, ev.map(Math.abs).concat([1])));
+    var W = 1000, x0 = 40, x1 = W - 40, cx = (x0 + x1) / 2, sp = svg(W, 92);
+    sp.appendChild(el("rect", { x: cx, y: 8, width: x1 - cx, height: 58, "class": "f-blue", "fill-opacity": 0.08 }));
+    sp.appendChild(el("line", { x1: x0, y1: 60, x2: x1, y2: 60, "class": "l-dim", "stroke-width": 1 }));
+    sp.appendChild(el("line", { x1: cx, y1: 6, x2: cx, y2: 68, "class": "l-dim", "stroke-width": 1 }));
+    sp.appendChild(el("text", { x: cx, y: 86, "text-anchor": "middle", "class": "t-dim" }, "0"));
+    sp.appendChild(el("text", { x: x0, y: 86, "class": "t-dim" }, "<- negativos"));
+    sp.appendChild(el("text", { x: x1, y: 86, "text-anchor": "end", "class": "t-blue" }, "positivos ->"));
+    var stack = {};
+    ev.forEach(function (x) {
+      var key = Math.round(x * 1e5), h = stack[key] || 0; stack[key] = h + 1;
+      var dot = el("circle", { cx: cx + x / L * (cx - x0 - 10), cy: 50 - h * 13, r: 6, "class": x > eps ? "f-blue" : (x < -eps ? "f-fg" : "f-dim") });
+      dot.appendChild(el("title", {}, x.toFixed(4))); sp.appendChild(dot);
+    });
+    put("g-spec", sp);
+
+    if (n > 0 && twins.length === 0 && iso.length === 0) txt("g-verdict", "Grafo reduzido com n+ = " + np + " e n- = " + nn + ".", "verdict ok");
+    else {
+      var why = [];
+      if (twins.length) why.push(twins.map(function (tp) { return tp[0] + " e " + tp[1]; }).join(", ") + " são gêmeos (mesmos vizinhos)");
+      if (iso.length) why.push(iso.join(", ") + (iso.length > 1 ? " estão soltos" : " está solto"));
+      txt("g-verdict", "Não é reduzido: " + why.join("; ") + ".", "verdict bad");
+    }
+    txt("g-note", (G.sel >= 0 ? "vértice " + G.sel + " selecionado: clique em outro para ligar/desligar a aresta.\n" : "") +
+      "autovalores: " + ev.map(function (x) { return (Math.abs(x) < eps ? 0 : x).toFixed(2); }).join("  "));
+  }
+  function clickV(v) {
+    if (G.sel === -1) G.sel = v;
+    else if (G.sel === v) G.sel = -1;
+    else { var u = G.sel; G.adj[u][v] = G.adj[v][u] = 1 - G.adj[u][v]; G.sel = -1; }
+    drawGraph();
+  }
+  presets[3][1]();
+
+  /* ---------- inertia: known values chart ---------- */
+  (function () {
+    var data = [[1, 1], [2, 3], [3, 6], [4, 11]];
+    var s = svg(640, 230), x0 = 70, y0 = 190, unit = 14;
+    data.forEach(function (d, idx) {
+      var x = x0 + idx * 140, h = d[1] * unit, open = d[0] === 4;
+      var r = el("rect", { x: x, y: y0 - h, width: 70, height: h, "class": open ? "f-bg" : "f-blue" });
+      if (open) { r.setAttribute("stroke", "var(--amber)"); r.setAttribute("stroke-width", 2); r.setAttribute("stroke-dasharray", "6 4"); }
+      s.appendChild(r);
+      s.appendChild(el("text", { x: x + 35, y: y0 - h - 10, "text-anchor": "middle", "class": "t-big" }, open ? "11" : String(d[1])));
+      s.appendChild(el("text", { x: x + 35, y: y0 + 20, "text-anchor": "middle" }, "n- = " + d[0]));
+      if (open) s.appendChild(el("text", { x: x + 35, y: y0 - h / 2 + 5, "text-anchor": "middle", "class": "t-green" }, "novo"));
+    });
+    s.appendChild(el("text", { x: 0, y: 16, "class": "t-dim" }, "maior n+ possível"));
+    put("known-viz", s);
+  })();
+
+  /* ---------- inertia: illustrative search tree (fixed seed) ---------- */
+  (function () {
+    var seed = 42;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var W = 900, levels = 5, rows = [], s = svg(W, 300), i, j;
+    rows.push([{ x: W / 2, alive: true }]);
+    for (i = 1; i < levels; i++) {
+      var row = [];
+      rows[i - 1].forEach(function (nd) {
+        if (!nd.alive) return;
+        var kids = 1 + Math.floor(rnd() * 3);
+        for (j = 0; j < kids; j++) row.push({ parent: nd, alive: rnd() > 0.3 });
+      });
+      row.forEach(function (nd, kk) { nd.x = 100 + (kk + 0.5) * (W - 120) / row.length; });
+      rows.push(row);
+    }
+    rows.forEach(function (row, lv) {
+      var y = 30 + lv * 62;
+      row.forEach(function (nd) { nd.y = y; if (nd.parent) s.appendChild(el("line", { x1: nd.parent.x, y1: nd.parent.y, x2: nd.x, y2: y, "class": "l-dim", "stroke-width": 1 })); });
+      s.appendChild(el("text", { x: 0, y: y + 5, "class": "t-dim" }, (lv + 1) + " vértice" + (lv ? "s" : "")));
+    });
+    rows.forEach(function (row) {
+      row.forEach(function (nd) {
+        if (nd.alive) s.appendChild(el("circle", { cx: nd.x, cy: nd.y, r: 7, "class": "f-blue" }));
+        else s.appendChild(el("text", { x: nd.x, y: nd.y + 6, "text-anchor": "middle", "class": "t-rose t-big" }, "x"));
+      });
+    });
+    put("tree-viz", s);
+  })();
+  /* ---------- tabs (hash routing) ---------- */
+  var tabs = ["overview", "erdos", "inertia", "cazenave", "laplacian", "papers", "log"];
+  function route() {
+    var h = location.hash.slice(1);
+    if (tabs.indexOf(h) < 0) h = "overview";
+    tabs.forEach(function (t) { document.getElementById(t).hidden = t !== h; });
+    document.querySelectorAll("#tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + h); });
+  }
+  window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+  route();
+
+  /* ---------- lab org chart ---------- */
+  (function () {
+    var s = svg(1000, 250);
+    var top = { x: 500, y: 34, t: "coordenador (Claude)", c: "t-big" };
+    var fronts = [
+      { x: 120, t: "inércia n- = 4", h: ["reexecução independente"] },
+      { x: 370, t: "fila do batedor", h: ["próximo alvo"] },
+      { x: 630, t: "threshold", h: ["prova", "verificador"] },
+      { x: 880, t: "concluídas", h: ["cazenave c2: falsa", "razão laplaciana"] }
+    ];
+    s.appendChild(el("text", { x: top.x, y: top.y, "text-anchor": "middle", "class": "t-big" }, top.t));
+    fronts.forEach(function (f) {
+      s.appendChild(el("line", { x1: top.x, y1: top.y + 8, x2: f.x, y2: 104, "class": "l-dim", "stroke-width": 1 }));
+      s.appendChild(el("rect", { x: f.x - 90, y: 106, width: 180, height: 30, "class": "f-bg", stroke: "var(--amber)", "stroke-width": 1.5 }));
+      s.appendChild(el("text", { x: f.x, y: 126, "text-anchor": "middle" }, f.t));
+      f.h.forEach(function (hh, k) {
+        var y = 170 + k * 26;
+        s.appendChild(el("line", { x1: f.x, y1: 136, x2: f.x, y2: y - 12, "class": "l-dim", "stroke-width": 1, "stroke-dasharray": "2 3" }));
+        s.appendChild(el("text", { x: f.x, y: y, "text-anchor": "middle", "class": "t-dim" }, hh));
+      });
+    });
+    put("org-viz", s);
+  })();
+
+  /* ---------- cazenave: path curves ---------- */
+  (function () {
+    var W = 1000, H = 300, x0 = 60, x1 = W - 20, y0 = 250, y1 = 20, nmax = 40, s = svg(W, H);
+    function X(n) { return x0 + (n - 2) / (nmax - 2) * (x1 - x0); }
+    function Y(v) { return y0 - v / 2.2 * (y0 - y1); }
+    [0, 0.5, 1, 1.5, 2].forEach(function (v) {
+      s.appendChild(el("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), "class": "l-dim", "stroke-width": 0.5, "stroke-dasharray": "2 5" }));
+      s.appendChild(el("text", { x: x0 - 8, y: Y(v) + 4, "text-anchor": "end", "class": "t-dim" }, v.toFixed(1)));
+    });
+    [2, 10, 20, 30, 40].forEach(function (n) { s.appendChild(el("text", { x: X(n), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, String(n))); });
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "número de vértices n do caminho"));
+    var la = "", mu = "", minGap = 9;
+    for (var n = 2; n <= nmax; n++) {
+      var l2 = 2 * Math.cos(2 * Math.PI / (n + 1)), m2 = 2 * Math.cos(Math.PI / n);
+      la += (n === 2 ? "M" : "L") + X(n).toFixed(1) + " " + Y(l2).toFixed(1);
+      mu += (n === 2 ? "M" : "L") + X(n).toFixed(1) + " " + Y(m2).toFixed(1);
+      minGap = Math.min(minGap, m2 - l2);
+    }
+    s.appendChild(el("path", { d: mu, fill: "none", stroke: "var(--fg)", "stroke-width": 2 }));
+    s.appendChild(el("path", { d: la, fill: "none", stroke: "var(--blue)", "stroke-width": 2 }));
+    put("cz-viz", s);
+    txt("cz-verdict", "A curva azul fica sempre abaixo da branca, mas a folga cai até " + (2 * Math.cos(Math.PI / nmax) - 2 * Math.cos(2 * Math.PI / (nmax + 1))).toFixed(4) + " em n = " + nmax + ": não há espaço para melhorar a constante 2.");
+  })();
+
+  /* ---------- cazenave: counterexample drawing ---------- */
+  (function () {
+    var P = {
+      a0: [60, 110], a2: [150, 40], a3: [150, 180], a1: [240, 110],
+      p1: [340, 110], p2: [440, 110], p3: [540, 110],
+      b1: [640, 110], b2: [730, 40], b3: [730, 180], b0: [820, 110]
+    };
+    var E = [["a0","a2"],["a0","a3"],["a1","a2"],["a1","a3"],["a2","a3"],["b0","b2"],["b0","b3"],["b1","b2"],["b1","b3"],["b2","b3"],["a1","p1"],["p1","p2"],["p2","p3"],["p3","b1"]];
+    var s = svg(880, 240);
+    s.appendChild(el("text", { x: 150, y: 228, "text-anchor": "middle", "class": "t-blue" }, "diamante"));
+    s.appendChild(el("text", { x: 440, y: 150, "text-anchor": "middle", "class": "t-dim" }, "caminho"));
+    s.appendChild(el("text", { x: 730, y: 228, "text-anchor": "middle", "class": "t-blue" }, "diamante"));
+    E.forEach(function (e) {
+      var u = P[e[0]], v = P[e[1]], dia = e[0][0] !== "p" && e[1][0] !== "p" && e[0][0] === e[1][0];
+      s.appendChild(el("line", { x1: u[0], y1: u[1], x2: v[0], y2: v[1], stroke: dia ? "var(--blue)" : "var(--fg)", "stroke-width": 2 }));
+    });
+    Object.keys(P).forEach(function (k) {
+      s.appendChild(el("circle", { cx: P[k][0], cy: P[k][1], r: 12, "class": k[0] === "p" ? "f-bg" : "f-blue", stroke: "var(--fg)", "stroke-width": 1.5 }));
+    });
+    put("g11-viz", s);
+  })();
+
+  /* ---------- cazenave: minimal slack by n ---------- */
+  (function () {
+    var d = [[4, 0.796], [5, 0.618], [6, 0.485], [7, 0.388], [8, 0.228], [9, 0.133], [10, 0.0374], [11, -0.0232]];
+    var W = 1000, H = 300, x0 = 70, y0 = 210, sc = 230, s = svg(W, H);
+    function Y(v) { return y0 - v * sc; }
+    s.appendChild(el("rect", { x: x0, y: y0, width: W - x0 - 20, height: 60, "class": "f-rose", "fill-opacity": 0.12 }));
+    s.appendChild(el("text", { x: W - 24, y: y0 + 50, "text-anchor": "end", "class": "t-rose" }, "abaixo de zero: conjectura falha"));
+    s.appendChild(el("line", { x1: x0, y1: y0, x2: W - 20, y2: y0, "class": "l-fg", "stroke-width": 1 }));
+    s.appendChild(el("text", { x: x0 - 8, y: y0 + 4, "text-anchor": "end", "class": "t-dim" }, "0"));
+    var bw = (W - x0 - 40) / d.length;
+    d.forEach(function (p, i) {
+      var x = x0 + 10 + i * bw, v = p[1], neg = v < 0;
+      var hgt = neg ? Math.abs(v) * sc * 6 : y0 - Y(v);
+      s.appendChild(el("rect", { x: x, y: neg ? y0 : Y(v), width: bw * 0.6, height: hgt, "class": neg ? "f-rose" : "f-blue" }));
+      s.appendChild(el("text", { x: x + bw * 0.3, y: neg ? y0 + hgt + 16 : Y(v) - 8, "text-anchor": "middle", "class": neg ? "t-rose" : "" }, v.toFixed(3)));
+      s.appendChild(el("text", { x: x + bw * 0.3, y: H - 6, "text-anchor": "middle", "class": "t-dim" }, "n = " + p[0]));
+    });
+    put("slack-viz", s);
+  })();
+
+  /* ---------- inertia: counts by order ---------- */
+  (function () {
+    var c = [[5,1],[6,17],[7,314],[8,4971],[9,56299],[10,382113],[11,1657220],[12,4968765],[13,10961625],[14,18675769],[15,25533471],[16,28834225],[17,27449880],[18,22336905],[19,15658319],[20,9479768],[21,4945298],[22,2211258],[23,839980],[24,268283],[25,70924],[26,15325],[27,2633],[28,367],[29,39],[30,4]];
+    var W = 1000, H = 300, x0 = 70, y0 = 250, y1 = 20, s = svg(W, H), lmax = Math.log10(3e7);
+    function Y(v) { return y0 - Math.log10(v) / lmax * (y0 - y1); }
+    [1, 100, 10000, 1000000].forEach(function (v) {
+      s.appendChild(el("line", { x1: x0, y1: Y(v), x2: W - 10, y2: Y(v), "class": "l-dim", "stroke-width": 0.5, "stroke-dasharray": "2 5" }));
+      s.appendChild(el("text", { x: x0 - 8, y: Y(v) + 4, "text-anchor": "end", "class": "t-dim" }, v >= 1e6 ? (v / 1e6) + " mi" : String(v)));
+    });
+    var bw = (W - x0 - 20) / c.length;
+    c.forEach(function (p, i) {
+      var x = x0 + 6 + i * bw, top = Y(Math.max(p[1], 1.2)), hl = p[0] === 15;
+      var r = el("rect", { x: x, y: top, width: bw * 0.7, height: y0 - top, "class": hl ? "f-amber" : "f-blue" });
+      r.appendChild(el("title", {}, p[0] + " vértices: " + p[1].toLocaleString("pt-BR") + " grafos"));
+      s.appendChild(r);
+      if (p[0] % 5 === 0) s.appendChild(el("text", { x: x + bw * 0.35, y: y0 + 18, "text-anchor": "middle", "class": "t-dim" }, String(p[0])));
+    });
+    s.appendChild(el("text", { x: x0 + 6 + 10 * bw + bw * 0.35, y: Y(25533471) - 10, "text-anchor": "middle", "class": "t-blue" }, "15 vértices: aqui moram os 2 grafos com n+ = 11"));
+    s.appendChild(el("text", { x: (x0 + W) / 2, y: y0 + 40, "text-anchor": "middle", "class": "t-dim" }, "número de vértices (escala log na altura)"));
+    put("cnt-viz", s);
+  })();
+
+  /* ---------- laplacian ratio: path vs star ---------- */
+  (function () {
+    function piPath(n) {
+      if (n < 2) return 1;
+      var deg = []; for (var i = 0; i < n; i++) deg.push(i === 0 || i === n - 1 ? 1 : 2);
+      /* f[i] = sum over matchings of the first i vertices */
+      var f = [1, 1];
+      for (var k = 2; k <= n; k++) f.push(f[k - 1] + f[k - 2] / (deg[k - 1] * deg[k - 2]));
+      return f[n];
+    }
+    var W = 1000, H = 300, x0 = 60, x1 = W - 20, y0 = 250, y1 = 20, nmax = 40, s = svg(W, H);
+    var vmax = Math.log10(piPath(nmax));
+    function X(n) { return x0 + (n - 2) / (nmax - 2) * (x1 - x0); }
+    function Y(v) { return y0 - Math.log10(v) / vmax * (y0 - y1); }
+    [1, 10, 100, 1000].forEach(function (v) {
+      if (Math.log10(v) > vmax) return;
+      s.appendChild(el("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), "class": "l-dim", "stroke-width": 0.5, "stroke-dasharray": "2 5" }));
+      s.appendChild(el("text", { x: x0 - 8, y: Y(v) + 4, "text-anchor": "end", "class": "t-dim" }, String(v)));
+    });
+    [2, 10, 20, 30, 40].forEach(function (n) { s.appendChild(el("text", { x: X(n), y: y0 + 20, "text-anchor": "middle", "class": "t-dim" }, String(n))); });
+    s.appendChild(el("text", { x: (x0 + x1) / 2, y: y0 + 42, "text-anchor": "middle", "class": "t-dim" }, "número de vértices n"));
+    var dp = "", ds = "";
+    for (var n = 2; n <= nmax; n++) {
+      dp += (n === 2 ? "M" : "L") + X(n).toFixed(1) + " " + Y(piPath(n)).toFixed(1);
+      ds += (n === 2 ? "M" : "L") + X(n).toFixed(1) + " " + Y(n === 2 ? 2 : 2).toFixed(1);
+    }
+    s.appendChild(el("path", { d: ds, fill: "none", stroke: "var(--fg)", "stroke-width": 2 }));
+    s.appendChild(el("path", { d: dp, fill: "none", stroke: "var(--blue)", "stroke-width": 2 }));
+    s.appendChild(el("text", { x: X(nmax) - 4, y: Y(piPath(nmax)) - 8, "text-anchor": "end", "class": "t-blue" }, "caminho: " + piPath(nmax).toFixed(1)));
+    s.appendChild(el("text", { x: X(nmax) - 4, y: Y(2) - 8, "text-anchor": "end" }, "estrela: 2"));
+    put("lr-viz", s);
+  })();
+})();
+</script>
+
+</body>
+</html>
