@@ -30,8 +30,8 @@ a:hover, a:focus-visible { color: var(--blue); text-decoration-color: var(--blue
 :focus-visible { outline: 1px dashed var(--amber); outline-offset: 2px; }
 main {
   max-width: 1500px; margin: 0 auto; padding-block: 48px 96px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(16px, 5vw, 80px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 5vw, 80px), env(safe-area-inset-right, 0px));
 }
 h1 { font: inherit; font-weight: bold; margin: 0 0 2px; }
 nav { color: var(--dim); margin: 0 0 24px; }
