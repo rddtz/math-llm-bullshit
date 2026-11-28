@@ -346,7 +346,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <section class="tab" id="inertia">
 <h2>Graph inertia: how many positive eigenvalues with 4 negative ones?</h2>
 <p class="sub"><span class="tag wip">verifying</span> our search gives 11; marked solved only after the independent re-run confirms it</p>
-<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/inertia-n4" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean" target="_blank" rel="noopener">lean</a> <span class="off">paper: after verification</span></p>
+<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/inertia-n4" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/blob/gh-pages/lean/Lab/InertiaN4.lean" target="_blank" rel="noopener">lean: inertia of W5 and R</a> <span class="off">(search not in Lean)</span> <span class="off">paper: after verification</span></p>
 
 <div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="wip">Our search says 11 (verification pending).</b></p></div>
 
@@ -437,7 +437,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <section class="tab" id="cazenave">
 <h2>Cazenave's Conjecture 2: the second eigenvalue and the Laplacian</h2>
 <p class="sub"><span class="tag ok">solved</span> the conjecture is false: an 11-vertex counterexample; the right constant is 1</p>
-<p class="links"><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">paper</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/cazenave-c2" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean" target="_blank" rel="noopener">lean</a></p>
+<p class="links"><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">paper</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/cazenave-c2" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/blob/gh-pages/lean/Lab/CazenaveC2.lean" target="_blank" rel="noopener">lean: counterexample + c* lower bound</a></p>
 <div class="tldr"><p><b>In one sentence:</b> in every connected graph, the second largest adjacency eigenvalue would be at least 2 below the largest Laplacian eigenvalue. Proposed in November 2026 (arXiv:2611.03879).</p></div>
 <div class="step">
 <div>
@@ -514,7 +514,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <section class="tab" id="akbari">
 <h2>Signless Laplacian: which graphs have exactly 3 eigenvalues in [0, max degree]?</h2>
 <p class="sub"><span class="tag ok">solved</span> exactly 12 connected graphs</p>
-<p class="links"><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=akbari-q.pdf" target="_blank" rel="noopener">paper</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/akbari-q-eigs" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean" target="_blank" rel="noopener">lean</a></p>
+<p class="links"><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=akbari-q.pdf" target="_blank" rel="noopener">paper</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/akbari-q-eigs" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/blob/gh-pages/lean/Lab/AkbariQ.lean" target="_blank" rel="noopener">lean: key lemma + Wagner graphs</a> <span class="off">(enumeration not in Lean)</span></p>
 <div class="tldr"><p><b>In one sentence:</b> take the matrix Q = D + A of a graph (degrees on the diagonal plus adjacency) and count its eigenvalues between 0 and the maximum degree. Akbari, Darougheh, de Lima and Tracina (May 2026) asked which connected graphs give exactly 3. <b class="ok">Answer: exactly 12 graphs.</b></p></div>
 <div class="step">
 <div>
@@ -608,6 +608,7 @@ count = 4:  0  19  17  29  27  14   2   6   1   1   0</pre>
 <section class="tab" id="log">
 <h2>log</h2>
 <div class="rows">
+<span class="dim">11-28</span><div><b class="ok">Lean:</b> the Cazenave counterexample (with the c* lower bound), the inertia of both n- = 4 extremal graphs, and the Akbari key lemma are machine-checked (standard axioms only).</div>
 <span class="dim">11-28</span><div>Theory track opened: remoteness of trees and detour different-distance sets (proofs + Lean); scout for open problems with Lean statements.</div>
 <span class="dim">11-28</span><div>Threshold graphs: partial, refereed (at most 3 blocks proved; checked to 28 vertices). Brankov 44/46: partial (checked to 11 vertices; near-extremal family for B44).</div>
 <span class="dim">11-28</span><div><b class="ok">Akbari expanded:</b> the count exceeds log_4(n) for every graph; all 116 connected graphs with count 4 listed. Paper updated.</div>
