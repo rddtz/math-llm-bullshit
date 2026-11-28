@@ -1,0 +1,9 @@
+n = 11 m = 14 degrees = [Fraction(2, 1), Fraction(3, 1), Fraction(3, 1), Fraction(3, 1), Fraction(2, 1), Fraction(3, 1), Fraction(3, 1), Fraction(3, 1), Fraction(2, 1), Fraction(2, 1), Fraction(2, 1)]
+A - cI inertia (pos, neg) = (2, 9) -> lambda_2 > c: True
+(c+2)I - L inertia (pos, neg) = (11, 0) -> mu_1 < c+2: True
+CERTIFIED VIOLATION: True
+charpoly A = x*(x + 1)**2*(x + 2)*(x**3 - 3*x**2 - x + 5)*(x**4 - x**3 - 5*x**2 + x + 2)
+charpoly L = x*(x - 4)**2*(x**2 - 7*x + 11)*(x**2 - 4*x + 2)*(x**4 - 9*x**3 + 25*x**2 - 22*x + 2)
+lambda_2 = CRootOf(x**4 - x**3 - 5*x**2 + x + 2, 3) = 2.64118647619329194611803999234
+mu_1 = sqrt(5)/2 + 7/2 = 4.61803398874989484820458683437
+mu_1 - 2 - lambda_2 = -0.0231524874433970979134531579786

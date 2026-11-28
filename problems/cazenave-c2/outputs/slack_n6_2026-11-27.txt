@@ -1,0 +1,2 @@
+n=6 count=112 min_slack=0.485071203851 violations=0
+EXT ECZ? slack=0.485071203851 lambda2=1.246979603717 mu1=3.732050807569

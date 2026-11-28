@@ -1,0 +1,7 @@
+# pdcan K=5 NMAX=10 SPLIT=8 MOD=10 RES=3 THR=99
+# split-level graphs seen: 7976 ; children tested: 9719718 ; cpu secs: 7.4
+# n PD reduced_by_n-[0..K] maxn+_by_n-[0..K] | reducedK_by_n+ (n+:count)
+8 798 [0 0 0 34 496 213] [-1 -1 -1 5 4 3] | 2:2 3:211
+9 19077 [0 0 0 45 5390 12899] [-1 -1 -1 6 5 4] | 2:3 3:1079 4:11817
+10 625239 [0 0 0 45 35752 571108] [-1 -1 -1 4 6 5] | 3:2913 4:144678 5:423517
+# done

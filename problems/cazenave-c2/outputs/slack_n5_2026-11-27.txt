@@ -1,0 +1,2 @@
+n=5 count=21 min_slack=0.618033988750 violations=0
+EXT DQo slack=0.618033988750 lambda2=1.000000000000 mu1=3.618033988750

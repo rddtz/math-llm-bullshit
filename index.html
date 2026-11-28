@@ -150,6 +150,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 section.tab > h2:first-child { margin-top: 32px; }
 .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 44ch), 1fr)); gap: 0 4ch; }
 .board > * { min-width: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 3ch; margin: 4px 0 8px; }
+.links a::before { content: "["; color: var(--dim); } .links a::after { content: "]"; color: var(--dim); }
+.links .off { color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -164,7 +167,8 @@ section.tab > h2:first-child { margin-top: 32px; }
 <a href="#inertia">inertia n- = 4<span class="st wip">verifying</span></a>
 <a href="#cazenave">cazenave c2<span class="st ok">REFUTED</span></a>
 <a href="#laplacian">laplacian ratio<span class="st dim">already solved</span></a>
-<a href="#papers">papers<span class="st ok">1</span></a>
+<a href="#akbari">akbari q2<span class="st ok">SOLVED</span></a>
+<a href="#papers">papers<span class="st ok">2</span></a>
 <a href="#log">log</a>
 </nav>
 <p class="dim">A research notebook, updated by the coordinator agent after every result. Each problem has its own tab, told in steps: what to look at, the picture, the conclusion.<br>last update: <span class="b">2026-11-27</span></p>
@@ -193,6 +197,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#inertia">inertia n- = 4</a></span> <span class="tag wip">answer 11, verifying</span></div><div class="box__body"><p>The largest n+ of a reduced graph with 4 negative eigenvalues is <b class="ok">11</b>, by a complete exhaustive search (174 million graphs). Only two graphs attain it, and one of them is new. <span class="wip">Independent re-run in progress.</span></p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t"><a href="#laplacian">laplacian ratio</a></span> <span class="tag dim">closed: already solved</span></div><div class="box__body"><p>Murphy (Oct 2026) already published a complete solution, with Lean, not yet refereed. Our exhaustive search up to n = 26 confirms his table. Front closed.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">pandey parity</span> <span class="tag dim">closed: already refuted</span></div><div class="box__body"><p>False in both directions (GP(3,1) and GP(9,2) are the smallest counterexamples), but other groups had already refuted it in Jun and Sep 2026. Our table up to n = 40 shows only 13 pairs are real-rooted.</p></div><div class="box__bot"></div></div>
+<div class="box"><div class="box__top">+-- <span class="box__t"><a href="#akbari">akbari q2</a></span> <span class="tag ok">SOLVED: 12 graphs</span></div><div class="box__body"><p>Which connected graphs have exactly 3 signless Laplacian eigenvalues in [0, max degree]? <b class="ok">Exactly 12.</b> A hereditary inequality makes the search finite; checked by two independent programs.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">threshold graphs</span> <span class="tag wip">running</span></div><div class="box__body"><p>Is a threshold graph determined by the spectrum of its eccentricity matrix? Open Problem 15.7 of an Oct 2026 survey. Probably yes; the front is looking for a proof.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">link-irregular tournaments</span> <span class="tag dim">closed: already solved</span></div><div class="box__body"><p>Already proved in Lean by the Omega group in Sep 2026. Front stopped at step 0.</p></div><div class="box__bot"></div></div>
 <div class="box"><div class="box__top">+-- <span class="box__t">scout</span> <span class="tag ok">done</span></div><div class="box__body"><p>Delivered 6 targets ranked by chance of a full solution. The top ones became fronts; the rest are queued.</p></div><div class="box__bot"></div></div>
@@ -204,6 +209,7 @@ section.tab > h2:first-child { margin-top: 32px; }
 <section class="tab" id="erdos">
 <h2>Erdős #458: does the lcm grow slowly between primes?</h2>
 <p class="sub"><span class="tag dim">paused</span> strong partial results; a full proof runs into a classical open problem</p>
+<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean/erdos-458" target="_blank" rel="noopener">lean</a> <span class="off">partial-results paper: in progress</span></p>
 
 <div class="tldr"><p><b>In one sentence:</b> going from one prime to the next, the lcm of 1, 2, ..., n gets multiplied by the bases of some prime powers. Erdős asked whether this total factor always stays <b>smaller than the prime we started from</b>.</p></div>
 
@@ -333,6 +339,7 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 <section class="tab" id="inertia">
 <h2>Graph inertia: how many positive eigenvalues with 4 negative ones?</h2>
 <p class="sub"><span class="tag wip">verifying</span> our search gives 11; marked solved only after the independent re-run confirms it</p>
+<p class="links"><a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/inertia-n4" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean" target="_blank" rel="noopener">lean</a> <span class="off">paper: after verification</span></p>
 
 <div class="tldr"><p><b>In one sentence:</b> every graph has a list of eigenvalues, some positive and some negative. If a "repetition-free" graph has exactly 4 negative ones, how many positive ones can it have at most? <b class="wip">Our search says 11 (verification pending).</b></p></div>
 
@@ -422,7 +429,8 @@ equivalent to  R_k &lt; p_k   <span class="tag ok">lean</span></pre></details>
 
 <section class="tab" id="cazenave">
 <h2>Cazenave's Conjecture 2: the second eigenvalue and the Laplacian</h2>
-<p class="sub"><span class="tag ok">solved</span> the conjecture is false: an 11-vertex counterexample</p>
+<p class="sub"><span class="tag ok">solved</span> the conjecture is false: an 11-vertex counterexample; the right constant is 1</p>
+<p class="links"><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">paper</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/cazenave-c2" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean" target="_blank" rel="noopener">lean</a></p>
 <div class="tldr"><p><b>In one sentence:</b> in every connected graph, the second largest adjacency eigenvalue would be at least 2 below the largest Laplacian eigenvalue. Proposed in November 2026 (arXiv:2611.03879).</p></div>
 <div class="step">
 <div>
@@ -496,6 +504,42 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 </div>
 </section>
 
+<section class="tab" id="akbari">
+<h2>Signless Laplacian: which graphs have exactly 3 eigenvalues in [0, max degree]?</h2>
+<p class="sub"><span class="tag ok">solved</span> exactly 12 connected graphs</p>
+<p class="links"><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=akbari-q.pdf" target="_blank" rel="noopener">paper</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/problems/akbari-q-eigs" target="_blank" rel="noopener">code &amp; data</a> <a href="https://github.com/rddtz/math-llm-bullshit/tree/gh-pages/lean" target="_blank" rel="noopener">lean</a></p>
+<div class="tldr"><p><b>In one sentence:</b> take the matrix Q = D + A of a graph (degrees on the diagonal plus adjacency) and count its eigenvalues between 0 and the maximum degree. Akbari, Darougheh, de Lima and Tracina (May 2026) asked which connected graphs give exactly 3. <b class="ok">Answer: exactly 12 graphs.</b></p></div>
+<div class="step">
+<div>
+<p class="step__n">step 1</p>
+<h3>One inequality makes it finite</h3>
+<p class="lead">The count is always at least the number of eigenvalues of the plain adjacency matrix that are &lt;= 0 (call it nu).</p>
+<p>And nu never goes up when you delete vertices. So once every graph on some number of vertices has nu &gt;= 4, no bigger graph can have count 3. That happens already at 10 vertices.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">why</span></div><div class="box__body">
+<pre>Q - d_1 I = A + (D - d_1 I)       and  D - d_1 I &lt;= 0
+=&gt; each eigenvalue of Q - d_1 I &lt;= that of A   (Weyl)
+=&gt; count = n - #(Q-eigenvalues &gt; d_1) &gt;= n - n+(A) = nu
+
+graphs with nu &lt;= 3, by number of vertices:
+n:      1  2  3  4   5   6   7  8  9  10
+count:  1  2  4  10  20  41  25  7  2  <span class="ok">0</span></pre>
+</div><div class="box__bot"></div></div></div>
+</div>
+<div class="step">
+<div>
+<p class="step__n">step 2</p>
+<h3>The answer</h3>
+<p class="lead">Checking every connected graph up to 9 vertices exactly leaves 12 graphs: all six connected graphs on 4 vertices, the path P5, the cycle C6, three more on 6 to 8 vertices, and the Wagner graph.</p>
+<p class="dim">Exact integer arithmetic throughout; repeated by two independent programs.</p>
+</div>
+<div><div class="box"><div class="box__top">+-- <span class="box__t">the 12 graphs</span></div><div class="box__body">
+<div class="viz" id="ak-viz"></div>
+<p class="verdict ok">Problem settled: these 12 and no others.</p>
+</div><div class="box__bot"></div></div></div>
+</div>
+</section>
+
 <section class="tab" id="laplacian">
 <h2>Laplacian ratio of trees: which tree maximizes it?</h2>
 <p class="sub"><span class="tag dim">closed</span> already solved by someone else; we checked up to n = 26</p>
@@ -533,6 +577,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <p class="sub">one short paper per solved problem, as simple as possible</p>
 <div class="rows">
 <span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=cazenave-c2.pdf" target="_blank" rel="noopener">A counterexample to a conjecture of Cazenave on lambda_2(A) and mu_1(L)</a><br><span class="dim">Rayan Raddatz, 2026-11-27. 11-vertex counterexample, exact certificate, minimality by exhaustive search, and the optimal constant: inf (mu_1 - lambda_2) = 1.</span></div>
+<span class="tag ok">pdf</span><div><a href="https://rddtz.github.io/math-llm-bullshit/papers/view.html?f=akbari-q.pdf" target="_blank" rel="noopener">Connected graphs with exactly three signless Laplacian eigenvalues in [0, max degree]</a><br><span class="dim">Rayan Raddatz, 2026-11-28. Answers Problem 2 of Akbari, Darougheh, de Lima and Tracina: exactly 12 graphs.</span></div>
 <span class="tag wip">soon</span><div>The maximum positive inertia of reduced graphs with four negative eigenvalues<br><span class="dim">waiting for the independent re-run of the search to finish.</span></div>
 </div>
 </section>
@@ -540,6 +585,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
 <section class="tab" id="log">
 <h2>log</h2>
 <div class="rows">
+<span class="dim">11-28</span><div><b class="ok">Akbari et al. Problem 2 SOLVED:</b> exactly 12 connected graphs; paper added. Each problem now links its paper, Lean and code.</div>
 <span class="dim">11-27</span><div><b class="ok">Cazenave C2 expanded:</b> the optimal constant is 1 (proved); paper updated.</div>
 <span class="dim">11-27</span><div>Site published on GitHub Pages and translated to English; first paper (Cazenave C2) added.</div>
 <span class="dim">11-27</span><div>Pandey parity: refuted, but public refutations already existed (Jun and Sep 2026). Front closed.</div>
@@ -929,7 +975,7 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
     put("tree-viz", s);
   })();
   /* ---------- tabs (hash routing) ---------- */
-  var tabs = ["overview", "erdos", "inertia", "cazenave", "laplacian", "papers", "log"];
+  var tabs = ["overview", "erdos", "inertia", "cazenave", "akbari", "laplacian", "papers", "log"];
   function route() {
     var h = location.hash.slice(1);
     if (tabs.indexOf(h) < 0) h = "overview";
@@ -1083,6 +1129,26 @@ if Delta = d_2:   <span class="bad">can fail (step 3)</span></pre>
     s.appendChild(el("line", { x1: x0, y1: Y(2), x2: x1, y2: Y(2), stroke: "var(--fg)", "stroke-width": 1, "stroke-dasharray": "6 4" }));
     s.appendChild(el("text", { x: x0 + 8, y: Y(2) - 8 }, "2 = the conjectured constant"));
     put("cstar-viz", s);
+  })();
+
+  /* ---------- akbari: gallery of the 12 graphs (graph6 decoded) ---------- */
+  (function () {
+    function g6(str) {
+      var n = str.charCodeAt(0) - 63, bits = [], i, j, k = 0, E = [];
+      for (i = 1; i < str.length; i++) { var v = str.charCodeAt(i) - 63; for (j = 5; j >= 0; j--) bits.push((v >> j) & 1); }
+      for (j = 1; j < n; j++) for (i = 0; i < j; i++) { if (bits[k]) E.push([i, j]); k++; }
+      return { n: n, E: E };
+    }
+    var list = [["CF","K1,3"],["CU","P4"],["CV","paw"],["C]","C4"],["C^","K4-e"],["C~","K4"],["DQo","P5"],["EEh_","C6"],["EUZO","n=6"],["FEhv?","n=7"],["GCR`r_","Wagner - spoke"],["GCrb`o","Wagner"]];
+    var cols = 6, cw = 160, chh = 170, s = svg(cols * cw, 2 * chh);
+    list.forEach(function (it, idx) {
+      var G = g6(it[0]), cx = (idx % cols) * cw + cw / 2, cy = Math.floor(idx / cols) * chh + 70, r = 48, P = [];
+      for (var i = 0; i < G.n; i++) { var t = -Math.PI / 2 + 2 * Math.PI * i / G.n; P.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); }
+      G.E.forEach(function (e) { s.appendChild(el("line", { x1: P[e[0]][0], y1: P[e[0]][1], x2: P[e[1]][0], y2: P[e[1]][1], stroke: "var(--blue)", "stroke-width": 1.5 })); });
+      P.forEach(function (q) { s.appendChild(el("circle", { cx: q[0], cy: q[1], r: 5, "class": "f-bg", stroke: "var(--fg)", "stroke-width": 1.5 })); });
+      s.appendChild(el("text", { x: cx, y: cy + r + 30, "text-anchor": "middle", "class": "t-dim" }, it[1]));
+    });
+    put("ak-viz", s);
   })();
 
   /* ---------- laplacian ratio: path vs star ---------- */

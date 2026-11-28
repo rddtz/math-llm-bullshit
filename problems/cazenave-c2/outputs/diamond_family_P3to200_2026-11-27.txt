@@ -1,0 +1,1 @@
+diamond family r=1, P=3..200: max slack = -0.023152487 (all negative: True)

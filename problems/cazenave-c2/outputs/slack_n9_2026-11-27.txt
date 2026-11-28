@@ -1,0 +1,2 @@
+n=9 count=261080 min_slack=0.132689151106 violations=0
+EXT H?`@dPS slack=0.132689151106 lambda2=2.170086486626 mu1=4.302775637732

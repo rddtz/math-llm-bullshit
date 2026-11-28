@@ -1,0 +1,3 @@
+>A ./geng_m -cX0x400d1D10 n=11 e=10-55 class=0/8
+HIST m=4:1 m=5:158 m=6:65912 m=7:1967359 m=8:13491928 m=9:36730774 m=10:65684181
+>Z 0 graphs generated in 748.85 sec

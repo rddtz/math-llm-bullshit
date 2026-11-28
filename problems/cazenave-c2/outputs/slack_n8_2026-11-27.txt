@@ -1,0 +1,2 @@
+n=8 count=11117 min_slack=0.228015541300 violations=0
+EXT GCOe`W slack=0.228015541300 lambda2=2.114907541477 mu1=4.342923082777

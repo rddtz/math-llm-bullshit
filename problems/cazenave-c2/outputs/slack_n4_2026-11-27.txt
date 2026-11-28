@@ -1,0 +1,2 @@
+n=4 count=6 min_slack=0.796179573623 violations=0
+EXT CU slack=0.796179573623 lambda2=0.618033988750 mu1=3.414213562373

@@ -1,0 +1,2 @@
+n=7 count=853 min_slack=0.387724173432 violations=0
+EXT FCQb? slack=0.387724173432 lambda2=1.414213562373 mu1=3.801937735805

@@ -1,0 +1,3 @@
+>A ./geng_nu -d0D9 n=10 e=0-45
+NUHIST nu=4:14429 nu=5:4508588 nu=6:6819585 nu=7:650454 nu=8:11983 nu=9:128 nu=10:1
+>Z 0 graphs generated in 56.97 sec

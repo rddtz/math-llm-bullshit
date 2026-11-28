@@ -1,0 +1,2 @@
+n=3 count=2 min_slack=1.000000000000 violations=0
+EXT BW slack=1.000000000000 lambda2=-0.000000000000 mu1=3.000000000000

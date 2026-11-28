@@ -1,0 +1,3 @@
+>A ./geng_nu -d0D7 n=8 e=0-28
+NUHIST nu=3:7 nu=4:3838 nu=5:7236 nu=6:1206 nu=7:58 nu=8:1
+>Z 0 graphs generated in 0.02 sec

@@ -1,0 +1,10 @@
+graph6: N~~@WyQWXgPBQIS`SGW n = 15 edges = 45
+  D diagonal: 2 -1/2 -2 -3/2 -4/3 1 1 1 1 1 1 1 1 1 1
+  det P = 1 ; P A P^T == D verified exactly
+  inertia (n+, n-, n0) = (11, 4, 0)
+  charpoly = (x - 1)**5*(x**2 - 7*x + 4)*(x**2 + 3*x - 1)**4
+graph6: N{L[aKeaXUIFQ_`AeGW n = 15 edges = 42
+  D diagonal: 2 -1/2 -2 1/2 -8 1/2 -8 1/2 1 3/4 8/3 5/8 3/5 7/12 4/7
+  det P = 1 ; P A P^T == D verified exactly
+  inertia (n+, n-, n0) = (11, 4, 0)
+  charpoly = (x - 2)*(x - 1)**4*(x**2 - 6*x + 2)*(x**2 + 3*x - 1)**4
